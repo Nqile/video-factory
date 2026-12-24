@@ -1,0 +1,389 @@
+{
+ "title": "Daily Planning & Accountability Dashboard (Sample)",
+ "width": 1280,
+ "height": 5533,
+ "sections": [
+  {
+   "heading": "Daily Planning & Accountability Dashboard (Sample)",
+   "level": 1,
+   "box": [
+    96,
+    186,
+    1184,
+    3706
+   ],
+   "text": [
+    "Sample dashboard for a busy creator and business owner, built by Elian Sucaldito to show h",
+    "Sample dashboard",
+    "The sample dates fall around Dec 14–23, 2026, so depending on when you open this, some tas",
+    "How to use this",
+    "For you: 30 seconds a day",
+    "For your assistant: the daily routine",
+    "Weekly review: Fridays, 15 minutes",
+    "What the columns mean",
+    "Today",
+    "What's due today plus anything overdue. Tick Done when you finish.",
+    "Task",
+    "Overdue",
+    "Due",
+    "Estimate",
+    "Priority",
+    "Times pushed",
+    "Notes",
+    "Send invoice for November brand deal",
+    "December 16, 2026",
+    "15 min",
+    "High",
+    "3",
+    "Pushed 3 times. Agreed on Wednesday's call: fill it out together at the start of the next ",
+    "Film 3 short videos (batch)",
+    "December 17, 2026",
+    "2 hr",
+    "Finish presentation for Friday's pitch",
+    "1",
+    "Estimated 2 hours on the call. Agreed deadline: 3 PM. If it isn't ticked by then, check-in",
+    "Confirm dentist appointment",
+    "Low",
+    "Tomorrow",
+    "Planned on today's call, so you know what's coming before you wake up.",
+    "Area",
+    "Review sponsorship contract draft",
+    "1 hr",
+    "Business",
+    "Write questions for the lawyer here before Monday.",
+    "Edit Sunday's YouTube video",
+    "Half day",
+    "Content",
+    "Book accountant call for year-end taxes",
+    "Medium",
+    "Admin"
+   ]
+  },
+  {
+   "heading": "How to use this",
+   "level": 3,
+   "box": [
+    102,
+    446,
+    1076,
+    267
+   ],
+   "text": [
+    "For you: 30 seconds a day",
+    "For your assistant: the daily routine",
+    "Weekly review: Fridays, 15 minutes",
+    "What the columns mean"
+   ]
+  },
+  {
+   "heading": "For you: 30 seconds a day",
+   "level": 4,
+   "box": [
+    128,
+    509,
+    1050,
+    30
+   ],
+   "text": []
+  },
+  {
+   "heading": "For your assistant: the daily routine",
+   "level": 4,
+   "box": [
+    128,
+    567,
+    1050,
+    30
+   ],
+   "text": []
+  },
+  {
+   "heading": "Weekly review: Fridays, 15 minutes",
+   "level": 4,
+   "box": [
+    128,
+    625,
+    1050,
+    30
+   ],
+   "text": []
+  },
+  {
+   "heading": "What the columns mean",
+   "level": 4,
+   "box": [
+    128,
+    683,
+    1050,
+    30
+   ],
+   "text": []
+  },
+  {
+   "heading": "Today",
+   "level": 3,
+   "box": [
+    102,
+    758,
+    1178,
+    296
+   ],
+   "text": [
+    "What's due today plus anything overdue. Tick Done when you finish.",
+    "Task",
+    "Overdue",
+    "Due",
+    "Estimate",
+    "Priority",
+    "Times pushed",
+    "Notes",
+    "Send invoice for November brand deal",
+    "December 16, 2026",
+    "15 min",
+    "High",
+    "3",
+    "Pushed 3 times. Agreed on Wednesday's call: fill it out together at the start of the next ",
+    "Film 3 short videos (batch)",
+    "December 17, 2026",
+    "2 hr",
+    "Finish presentation for Friday's pitch",
+    "1",
+    "Estimated 2 hours on the call. Agreed deadline: 3 PM. If it isn't ticked by then, check-in",
+    "Confirm dentist appointment",
+    "Low"
+   ]
+  },
+  {
+   "heading": "Tomorrow",
+   "level": 3,
+   "box": [
+    102,
+    1101,
+    1076,
+    259
+   ],
+   "text": [
+    "Planned on today's call, so you know what's coming before you wake up.",
+    "Task",
+    "Estimate",
+    "Priority",
+    "Area",
+    "Notes",
+    "Review sponsorship contract draft",
+    "1 hr",
+    "High",
+    "Business",
+    "Write questions for the lawyer here before Monday.",
+    "Edit Sunday's YouTube video",
+    "Half day",
+    "Content",
+    "Book accountant call for year-end taxes",
+    "15 min",
+    "Medium",
+    "Admin"
+   ]
+  },
+  {
+   "heading": "This week",
+   "level": 3,
+   "box": [
+    102,
+    1408,
+    1076,
+    952
+   ],
+   "text": [
+    "Every deadline on a calendar. Drag a task to another day to move it, and add 1 to Times pu",
+    "Calendar",
+    "December 2026",
+    "Today",
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "29",
+    "30",
+    "Dec 1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "Upload Tuesday's video",
+    "Done",
+    "Medium",
+    "Confirm podcast guest for next week",
+    "Low",
+    "Send weekly notes to video editor",
+    "Send invoice for November brand deal",
+    "High",
+    "Write captions for this week's posts",
+    "Confirm dentist appointment",
+    "Film 3 short videos (batch)",
+    "Finish presentation for Friday's pitch"
+   ]
+  },
+  {
+   "heading": "Slipping",
+   "level": 3,
+   "box": [
+    102,
+    2482,
+    1178,
+    221
+   ],
+   "text": [
+    "Tasks whose deadline has moved twice or more. At 3, they come up on the next call: shrink ",
+    "Task",
+    "Times pushed",
+    "Due",
+    "Overdue",
+    "Notes",
+    "Send invoice for November brand deal",
+    "3",
+    "December 16, 2026",
+    "Pushed 3 times. Agreed on Wednesday's call: fill it out together at the start of the next ",
+    "Renew car registration",
+    "2",
+    "December 19, 2026",
+    "Pushed twice. If it moves again, shrink it: step 1 is just finding the renewal form."
+   ]
+  },
+  {
+   "heading": "Inbox",
+   "level": 3,
+   "box": [
+    102,
+    2751,
+    1076,
+    259
+   ],
+   "text": [
+    "Ideas and requests without a deadline yet. Each one gets a date, or gets dropped, on the n",
+    "Task",
+    "Area",
+    "Notes",
+    "Shortlist podcast guests for Q1",
+    "Content",
+    "Idea: start a weekly email newsletter",
+    "Bring up on the next planning call.",
+    "Look into a better microphone",
+    "Personal"
+   ]
+  },
+  {
+   "heading": "Routines",
+   "level": 3,
+   "box": [
+    102,
+    3057,
+    1076,
+    295
+   ],
+   "text": [
+    "This week's habits. Tick each day it happened. Small, steady changes beat big plans.",
+    "This week",
+    "Routine",
+    "When",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun",
+    "Plan tomorrow before bed",
+    "Evening, 10 min",
+    "3 of 7 days",
+    "Inbox to zero",
+    "After lunch, 15 min",
+    "2 of 7 days",
+    "Workout",
+    "Morning, 30 min",
+    "No phone for the first 30 minutes",
+    "Morning",
+    "1 of 7 days"
+   ]
+  },
+  {
+   "heading": "Daily call notes",
+   "level": 3,
+   "box": [
+    102,
+    3400,
+    1178,
+    258
+   ],
+   "text": [
+    "One row per planning call: what got done, what slipped, and tomorrow's top 3. Newest first",
+    "Calls",
+    "Call",
+    "Date",
+    "Planned",
+    "Completed",
+    "Done rate",
+    "Wins",
+    "Slipped",
+    "Tomorrow top 3",
+    "Notes",
+    "Wed Dec 16 call",
+    "December 16, 2026",
+    "4",
+    "2",
+    "50%",
+    "Editor notes sent. Podcast guest confirmed.",
+    "Invoice (3rd push). Presentation moved to Thursday.",
+    "1) Invoice, together at the start of check-in 2) Presentation by 3 PM 3) Film 3 short vide",
+    "Invoice hit 3 pushes, so we'll do it together instead of moving it again.",
+    "Tue Dec 15 call",
+    "December 15, 2026",
+    "3",
+    "75%",
+    "Video uploaded on time.",
+    "Invoice again, moved to Wednesday.",
+    "1) Editor notes 2) Send invoice 3) Draft pitch presentation",
+    "Presentation estimated at 2 hours.",
+    "Mon Dec 14 call",
+    "December 14, 2026",
+    "5",
+    "80%",
+    "Filmed 2 videos. Sponsor intro call done.",
+    "Invoice, moved to Tuesday.",
+    "1) Upload Tuesday's video 2) Send invoice 3) Outline pitch presentation",
+    "Dropped the website redesign until Q1."
+   ]
+  },
+  {
+   "heading": "Source databases",
+   "level": 3,
+   "box": [
+    102,
+    3720,
+    1076,
+    172
+   ],
+   "text": [
+    "The full lists behind the views above. Open Tasks for the \"All tasks\" and \"Done & dropped\"",
+    "Tasks",
+    "Routines",
+    "Daily call notes"
+   ]
+  }
+ ]
+}
