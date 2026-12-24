@@ -1,7 +1,27 @@
 {
   "name": "accountability-dashboard",
   "url": "https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb",
+  "audience": "a busy creator hiring an executive assistant and accountability partner",
   "as_of": "2026-12-17T09:00",
-  "outline_only": true,
-  "scenes": []
+  "scenes": [
+    {"caption": "Your whole day, in one place", "focus": {"top": true}},
+    {"caption": "Today: what's due, plus anything overdue",
+     "focus": [{"section": "Today", "heading": true}, {"text": "Priority", "in": "Today"}, {"text": "Confirm dentist appointment", "in": "Today"}],
+     "cursor": {"text": "Send invoice for November brand deal", "in": "Today"}},
+    {"caption": "Tomorrow: already planned on our daily call",
+     "focus": [{"section": "Tomorrow", "heading": true}, {"text": "Business", "in": "Tomorrow"}, {"text": "Book accountant call", "in": "Tomorrow"}],
+     "cursor": {"text": "Edit Sunday's YouTube video", "in": "Tomorrow"}},
+    {"caption": "Every deadline on one calendar",
+     "focus": [{"text": "Upload Tuesday's video", "in": "This week"}, {"text": "Renew car registration", "in": "This week"}, {"text": "Finish presentation", "in": "This week"}],
+     "cursor": {"text": "Film 3 short videos", "in": "This week"}},
+    {"caption": "Slipping: moved 3 times? We fix it together",
+     "focus": [{"section": "Slipping", "heading": true}, {"text": "December 16, 2026", "in": "Slipping"}, {"text": "Renew car registration", "in": "Slipping"}],
+     "cursor": {"text": "3", "in": "Slipping"}},
+    {"caption": "Routines: small habits, ticked off daily",
+     "focus": {"section": "Routines"},
+     "cursor": {"text": "Inbox to zero", "in": "Routines"}},
+    {"caption": "Tick Done, and it leaves the list",
+     "focus": [{"section": "Today", "heading": true}, {"text": "Priority", "in": "Today"}, {"text": "Confirm dentist appointment", "in": "Today"}],
+     "click": {"target": {"text": "Confirm dentist appointment", "in": "Today"}, "then": "remove"}, "seconds": 4.2}
+  ]
 }

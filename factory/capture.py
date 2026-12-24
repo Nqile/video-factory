@@ -73,7 +73,8 @@ class Session:
         except Exception:
             pass  # some sites never go quiet
         page.wait_for_timeout(3000)
-        page.add_style_tag(content=','.join([*HIDE, *hide]) + '{display:none!important} *{caret-color:transparent!important} ::-webkit-scrollbar{display:none}')
+        page.add_style_tag(content=','.join([*HIDE, *hide]) + '{display:none!important} *{caret-color:transparent!important} ::-webkit-scrollbar{display:none}'
+                           + ('.notion-app-inner *:not(code):not(pre *){font-family:Inter,"Noto Color Emoji",sans-serif!important}' if 'notion' in url.split('/')[2] else ''))
         self.height = _tall_viewport(page, width)
         page.evaluate((HERE / 'page.js').read_text())
 
