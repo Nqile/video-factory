@@ -110,7 +110,8 @@ class Film:
                 sc['sprite'] = caption_sprite(sc['caption'])
             b = sc.get('click_box') or sc.get('cursor_box')
             if b:
-                sc['point'] = (b['x'] + min(b['w'] * .5, 130), b['y'] + b['h'] * .55)
+                sc['point'] = (b['x'] + b['w'] * .5, b['y'] + b['h'] * .55) if sc.get('click_box') else \
+                    (b['x'] + min(b['w'] * .8, 190), b['y'] + b['h'] * .92)   # just under the words, so they stay readable
             elif sc.get('cursor') is not False:   # rest beside whatever the scene is about
                 b = sc.get('highlight_box') or sc['focus_box']
                 sc['point'] = (b['x'] + min(b['w'] * .42, 330), b['y'] + min(b['h'] * .6, sc['view'][2] * .3))

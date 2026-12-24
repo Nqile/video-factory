@@ -22,7 +22,8 @@
     const end = next ? box(next).y : document.documentElement.scrollHeight;
     const inside = leaves().map(box).filter(b => b.y >= hb.y - 4 && b.y + b.h <= end + 2 && b.x >= 0 && b.x < innerWidth && b.x + b.w > hb.x - 40)
       .map(b => ({ ...b, w: Math.min(b.w, innerWidth - b.x) }));
-    return { el: h, heading: hb, box: union([hb, ...inside]) };
+    const rg = document.createRange(); rg.selectNodeContents(h); const tb = box(rg);   // just the words, not the full-width block
+    return { el: h, heading: tb.w > 2 ? tb : hb, box: union([hb, ...inside]) };
   }
   function findEl(t) {
     if (t.selector) return document.querySelector(t.selector);
