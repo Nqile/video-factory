@@ -1,0 +1,126 @@
+"""Open the page, photograph it at high resolution, and work out where everything is."""
+import datetime as dt
+import json
+import math
+import os
+import pathlib
+
+import cv2
+import numpy as np
+from playwright.sync_api import sync_playwright
+
+HERE = pathlib.Path(__file__).parent
+SCALE = 3          # photo pixels per page pixel, so zoomed-in text stays sharp
+MAX_HEIGHT = 9000  # page pixels
+HIDE = ['.notion-topbar', '.notion-floating-table-of-contents', '.notion-presence-container',
+        '[id*=cookie i][class*=banner i]', '#onetrust-banner-sdk', '[aria-label*="cookie" i][role=dialog]']
+
+
+class ShotListError(Exception):
+    """The shot list asks for something that isn't on the page."""
+
+
+def _tall_viewport(page, width):
+    """Grow the window until the whole page fits, so nothing has to be scrolled."""
+    page.evaluate("""async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
+        scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } scrollTo(0, 0); }""")
+    height = 900
+    for _ in range(4):
+        # content bottom = deepest scroll container, however the site scrolls
+        need = page.evaluate("""() => Math.max(document.documentElement.scrollHeight,
+            ...[...document.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 40 && e.clientHeight > innerHeight * .5
+              && /auto|scroll/.test(getComputedStyle(e).overflowY)).map(e => e.scrollHeight + e.getBoundingClientRect().top))""")
+        need = min(MAX_HEIGHT, math.ceil(need))
+        if need <= height:
+            break
+        height = need
+        page.set_viewport_size({'width': width, 'height': height})
+        page.wait_for_timeout(2500)
+    return height
+
+
+def _photo(page, width, height):
+    tiles, step = [], 1500
+    for y in range(0, height, step):
+        h = min(step, height - y)
+        raw = page.screenshot(clip={'x': 0, 'y': y, 'width': width, 'height': h}, animations='disabled')
+        tiles.append(cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR))
+    return np.vstack(tiles)
+
+
+def _find(page, target, where):
+    b = page.evaluate('t => __vf.resolve(t)', target)
+    if not b:
+        raise ShotListError(f'{where}: could not find {json.dumps(target, ensure_ascii=False)} on the page')
+    return b
+
+
+class Session:
+    def __init__(self, url, out, width=1280, as_of=None, timezone='Asia/Manila', hide=(), dark=False):
+        self.out, self.width = pathlib.Path(out), width
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.pw = sync_playwright().start()
+        self.browser = self.pw.chromium.launch(channel=os.environ.get('VF_BROWSER'))
+        ctx = self.browser.new_context(viewport={'width': width, 'height': 900}, device_scale_factor=SCALE,
+                                       timezone_id=timezone, locale='en-US', color_scheme='dark' if dark else 'light',
+                                       reduced_motion='reduce')
+        self.page = page = ctx.new_page()
+        if as_of:
+            page.clock.install(time=dt.datetime.fromisoformat(as_of))
+        page.goto(url, wait_until='domcontentloaded', timeout=60000)
+        try:
+            page.wait_for_load_state('networkidle', timeout=20000)
+        except Exception:
+            pass  # some sites never go quiet
+        page.wait_for_timeout(3000)
+        page.add_style_tag(content=','.join([*HIDE, *hide]) + '{display:none!important} *{caret-color:transparent!important} ::-webkit-scrollbar{display:none}')
+        self.height = _tall_viewport(page, width)
+        page.evaluate((HERE / 'page.js').read_text())
+
+    def outline(self):
+        data = {'title': self.page.title(), 'width': self.width, 'height': self.height, 'sections': self.page.evaluate('__vf.outline()')}
+        (self.out / 'outline.json').write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        img = _photo(self.page, self.width, self.height)
+        k = 900 / img.shape[1]
+        cv2.imwrite(str(self.out / 'page.jpg'), cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 80])
+        return data
+
+    def shoot(self, shots):
+        """Walk the scenes in order; returns the plan the renderer needs."""
+        page, states, scenes = self.page, [], []
+
+        def snap():
+            states.append(_photo(page, self.width, self.height))
+            return len(states) - 1
+
+        state = snap()
+        for i, sc in enumerate(shots['scenes']):
+            where = f'scene {i + 1}'
+            row = {**sc, 'state': state, 'focus_box': _find(page, sc['focus'], where + ' focus')}
+            for k in ('cursor', 'highlight', 'pan_to'):
+                if sc.get(k):
+                    row[k + '_box'] = _find(page, sc[k], f'{where} {k}')
+            click = sc.get('click')
+            if click:
+                t = click['target']
+                kind = click.get('effect', 'tick')
+                if kind == 'real':
+                    row['click_box'] = b = _find(page, t, where + ' click')
+                    page.mouse.click(b['x'] + b['w'] / 2, b['y'] + b['h'] / 2)
+                    page.wait_for_timeout(1500)
+                    row['after'] = state = snap()
+                else:
+                    row['click_box'] = _find(page, {**t, 'checkbox': True}, where + ' click')
+                    row['row_box'] = _find(page, {**t, 'row': True}, where + ' row')
+                    page.evaluate('t => __vf.tick(t)', t)
+                    row['after'] = state = snap()
+                    if click.get('then') == 'remove':
+                        page.evaluate('t => __vf.removeRow(t)', t)
+                        page.wait_for_timeout(300)
+                        row['removed'] = state = snap()
+            scenes.append(row)
+        return {'width': self.width, 'height': self.height, 'scale': SCALE, 'scenes': scenes}, states
+
+    def close(self):
+        self.browser.close()
+        self.pw.stop()

@@ -1,0 +1,68 @@
+name: Make a video
+
+on:
+  push:
+    branches: [main]
+    paths: ['shots/*.json']
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Public link to the tool'
+        required: true
+      name:
+        description: 'Short name for the video'
+        required: true
+      about:
+        description: 'What it is and who will watch'
+        required: false
+      as_of:
+        description: 'Film it as if it were this date (optional), like 2026-12-17T09:00'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      # pinned to an exact version so it never updates by itself (v7.0.1)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-inter >/dev/null
+          python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
+          .venv/bin/playwright install --with-deps chromium >/dev/null
+      - name: Make the video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.name }}
+          ABOUT: ${{ inputs.about }}
+          AS_OF: ${{ inputs.as_of }}
+        run: |
+          status=0
+          if [ -n "$URL" ]; then
+            .venv/bin/python factory/run.py --url "$URL" --name "$NAME" --about "$ABOUT" --as-of "$AS_OF" || status=1
+          else
+            for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'shots/*.json'); do
+              .venv/bin/python factory/run.py "$f" || status=1
+            done
+          fi
+          cat out/*/report.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $status
+      - name: Save to a video/<name> branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for d in out/*/; do
+            n=$(basename "$d"); t=$(mktemp -d); cp -r "$d". "$t"/
+            git -C "$t" init -q -b "video/$n"
+            git -C "$t" config user.name "video-factory"; git -C "$t" config user.email "actions@github.com"
+            git -C "$t" add -A && git -C "$t" commit -qm "Video: $n"
+            git -C "$t" push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "video/$n"
+          done
