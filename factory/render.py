@@ -1,5 +1,7 @@
 """Turn page photos + a plan into a 1080p walkthrough: smooth camera, cursor, captions, clicks."""
 import math
+import multiprocessing
+import os
 import pathlib
 import subprocess
 
@@ -229,11 +231,27 @@ class Film:
         blend(f, spr, px - self.hot, py - self.hot)
 
     def write(self, path):
+        n, k = int(round(self.total * FPS)), max(1, min(4, os.cpu_count() or 1))
+        cuts = [n * j // k for j in range(k + 1)]
+        parts = [f'{path}.{j}.mp4' for j in range(k)]
+        cv2.setNumThreads(1)
+        jobs = [multiprocessing.get_context('fork').Process(target=self._part, args=(parts[j], cuts[j], cuts[j + 1])) for j in range(k)]
+        [j.start() for j in jobs]
+        [j.join() for j in jobs]
+        if any(j.exitcode for j in jobs):
+            raise RuntimeError('rendering failed')
+        lst = pathlib.Path(f'{path}.txt')
+        lst.write_text(''.join(f"file '{pathlib.Path(x).name}'\n" for x in parts))
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', '-movflags', '+faststart', str(path)], check=True)
+        for x in [*parts, lst]:
+            pathlib.Path(x).unlink()
+
+    def _part(self, path, a, b):
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-               '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+               '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p',
                '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', str(path)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        for n in range(int(round(self.total * FPS))):
+        for n in range(a, b):
             p.stdin.write(cv2.cvtColor(self.frame(n / FPS), cv2.COLOR_BGR2RGB).tobytes())
         p.stdin.close()
         if p.wait():

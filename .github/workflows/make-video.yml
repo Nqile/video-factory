@@ -43,26 +43,16 @@ jobs:
           NAME: ${{ inputs.name }}
           ABOUT: ${{ inputs.about }}
           AS_OF: ${{ inputs.as_of }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           status=0
           if [ -n "$URL" ]; then
             .venv/bin/python factory/run.py --url "$URL" --name "$NAME" --about "$ABOUT" --as-of "$AS_OF" || status=1
+            bash factory/save.sh
           else
             for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'shots/*.json'); do
               .venv/bin/python factory/run.py "$f" || status=1
+              bash factory/save.sh && rm -rf out    # save each one as soon as it is ready
             done
           fi
-          cat out/*/report.md >> "$GITHUB_STEP_SUMMARY" || true
           exit $status
-      - name: Save to a video/<name> branch
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for d in out/*/; do
-            n=$(basename "$d"); t=$(mktemp -d); cp -r "$d". "$t"/
-            git -C "$t" init -q -b "video/$n"
-            git -C "$t" config user.name "video-factory"; git -C "$t" config user.email "actions@github.com"
-            git -C "$t" add -A && git -C "$t" commit -qm "Video: $n"
-            git -C "$t" push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "video/$n"
-          done

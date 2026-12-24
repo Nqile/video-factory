@@ -22,6 +22,6 @@
      "cursor": {"text": "Inbox to zero", "in": "Routines"}},
     {"caption": "Tick Done, and it leaves the list",
      "focus": [{"section": "Today", "heading": true}, {"text": "Priority", "in": "Today"}, {"text": "Confirm dentist appointment", "in": "Today"}],
-     "click": {"target": {"text": "Confirm dentist appointment", "in": "Today"}, "then": "remove"}, "seconds": 4.4}
+     "click": {"target": {"text": "Confirm dentist appointment", "in": "Today"}, "then": "remove"}, "seconds": 4.3}
   ]
 }

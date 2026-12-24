@@ -63,7 +63,7 @@ def main():
     log, t0 = [], time.time()
 
     def say(s):
-        log.append(s)
+        log.append(f'{s} ({time.time() - t0:.0f}s)' if not s.startswith('  ') else s)
         print(f'[{time.time() - t0:5.0f}s] {s}', flush=True)
 
     ok = False
