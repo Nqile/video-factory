@@ -4,7 +4,7 @@ Turns a link to a web page into a short, captioned walkthrough video: smooth zoo
 
 ![Frames from the first video, a walkthrough of a sample planning dashboard](docs/stills.jpg)
 
-**Watch it:** [27-second walkthrough](../../blob/video/accountability-dashboard/accountability-dashboard.mp4) of a [sample dashboard](https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb) (all tasks in it are made up)
+**Watch it:** [27-second walkthrough](docs/walkthrough.mp4) of a [sample dashboard](https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb) (all tasks in it are made up)
 
 ## Why I made it
 
@@ -25,7 +25,7 @@ I don't claim to have written the code. This project shows how I use AI to build
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Link or shot list] --> B[Capture the page]
   B --> C[Render the video]
   C --> D[Gemini reviews it]
@@ -115,7 +115,7 @@ Five to seven scenes with captions under 48 characters works well. See [the firs
 | `.github/workflows/make-video.yml` | The automation that runs everything |
 | `factory/` | The code for capturing, rendering and reviewing |
 | `shots/` | Shot lists, one per video |
-| `docs/` | Images for this page |
+| `docs/` | The sample video and image for this page |
 | `CLAUDE.md` | Instructions for Claude |
 
 Caption font: Inter (SIL Open Font License).
