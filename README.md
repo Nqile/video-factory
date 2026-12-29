@@ -1,22 +1,69 @@
-# video-factory
+# Video Factory
 
-Turns a link to a tool into a short walkthrough video: smooth zooms, cursor, captions and a staged click. Runs on GitHub's servers.
+Turns a link to a web page into a short, captioned walkthrough video: smooth zooms, a moving cursor, captions and a click. It runs on GitHub's servers, so there's nothing to install.
 
-## Make a video
+![Frames from the first video, a walkthrough of a sample planning dashboard](docs/stills.jpg)
 
-**With Claude:** share a public link and who will watch. Claude adds a shot list to `shots/`, and the video is made automatically.
+**Watch it:** [27-second walkthrough](../../blob/video/accountability-dashboard/accountability-dashboard.mp4) of a [sample dashboard](https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb) (all tasks in it are made up)
 
-**Without Claude:** open **Actions > Make a video > Run workflow**, paste the link and a short name. Gemini writes the shot list.
+## Why I made it
 
-The finished MP4 is on a branch called `video/<name>`, with stills and a report of what Gemini said.
+I build sample dashboards for job applications, and a short video shows them better than a link. The first video was edited with AI frame by frame, which was slow and used up most of a session.
+
+I wanted something simpler: give it a link, get a good video back.
+
+## Who did what
+
+| | |
+| --- | --- |
+| **Elian** (me) | Set the goal and the requirements, turned down a first plan that needed too many tools, created the repository and the Gemini key, and limited the AI's access to this one repository |
+| **Claude** | Wrote the code and the shot list for the first video |
+| **Gemini** | Watches each video and reports problems. It can also write the shot list |
+
+I don't claim to have written the code. This project shows how I use AI to build a system: decide what's needed, set the limits, and check the result.
 
 ## How it works
 
-1. `factory/capture.py` opens the page, reads its headings and text, and photographs it.
-2. `factory/render.py` moves a camera over the photos and draws the cursor, captions and click.
-3. `factory/gemini.py` has Gemini watch the video. Simple problems are fixed and it is rendered once more.
+```mermaid
+flowchart LR
+  A[Link or shot list] --> B[Capture the page]
+  B --> C[Render the video]
+  C --> D[Gemini reviews it]
+  D -->|simple problem| C
+  D -->|done| E[MP4 and report]
+```
 
-## Shot list
+1. **Capture** (`factory/capture.py`) opens the page, reads its headings and text, and photographs it.
+2. **Render** (`factory/render.py`) moves a camera over the photos and draws the cursor, captions and click.
+3. **Review** (`factory/gemini.py`) has Gemini watch the video. Simple problems, like small text or a caption that's too fast, are fixed and the video is rendered once more.
+
+The steps are always the same, so this is an automated workflow with AI steps, not an AI agent.
+
+## How to use it
+
+### Set it up once
+
+1. Fork this repository, then open the **Actions** tab and enable workflows.
+2. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+3. In your copy, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `GEMINI_API_KEY` and paste the key. Never put the key in a file.
+
+### Option 1: just a link
+
+1. Open **Actions > Make a video > Run workflow**.
+2. Paste a public link and a short name. You can also say what the page is and who will watch.
+3. Gemini writes the shot list, and the video is made from it.
+
+### Option 2: your own shot list
+
+This gives you control over every scene. Add a file to `shots/` on the `main` branch, and the video is made automatically.
+
+If you use Claude, share the link and who will watch, and it can write this file for you. Its instructions are in [CLAUDE.md](CLAUDE.md).
+
+### Get the video
+
+It's saved on a branch called `video/<name>`, with still frames (`stills.jpg`) and a report of what Gemini said (`report.md`). Making it again under the same name replaces the old one.
+
+## Writing a shot list
 
 ```json
 {
@@ -34,9 +81,41 @@ The finished MP4 is on a branch called `video/<name>`, with stills and a report 
 }
 ```
 
-Point at things with `{"section": "Heading"}`, `{"text": "words", "in": "Heading"}`, `{"selector": "css"}`, or a list of these to frame them together.
-Optional per scene: `seconds`, `zoom`, `highlight`, `cursor`, `pan_to`, `caption_at: "top"`.
+| To point at | Write |
+| --- | --- |
+| The top of the page | `{"top": true}` |
+| A section | `{"section": "Heading"}` |
+| Some text | `{"text": "words", "in": "Heading"}` |
+| Anything else | `{"selector": "css"}` |
+| Several things together | a list of these |
 
-Clicks are staged on a picture of the page and never change the real tool. `"effect": "real"` presses a button or toggle on the public page instead.
+**Optional for the video:** `as_of` films the page as if it were that date, which helps with pages that show due dates.
 
-Everything is pinned to exact versions, so nothing updates by itself. Caption font: Inter (SIL Open Font License).
+**Optional for each scene:** `seconds`, `zoom`, `highlight`, `cursor`, `pan_to`, and `caption_at: "top"`.
+
+Five to seven scenes with captions under 48 characters works well. See [the first video's shot list](shots/accountability-dashboard.json) for a full example.
+
+## Good to know
+
+- **Public pages only.** It can't sign in to anything.
+- **Don't film private information.** The page's text or image and the finished video are sent to Gemini, and videos are saved in the repository.
+- **Clicks are staged.** They happen on a picture of the page and never change the real tool. Adding `"effect": "real"` to a click presses the actual button instead.
+- **Gemini's score is only a guide.** It gave the first video 9/10, but a person should still watch every video before sending it.
+- **Nothing updates by itself.** The Python packages and the checkout action are pinned to exact versions.
+
+## Not built yet
+
+- Joining a walkthrough to a recorded intro
+- Sound
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `.github/workflows/make-video.yml` | The automation that runs everything |
+| `factory/` | The code for capturing, rendering and reviewing |
+| `shots/` | Shot lists, one per video |
+| `docs/` | Images for this page |
+| `CLAUDE.md` | Instructions for Claude |
+
+Caption font: Inter (SIL Open Font License).
