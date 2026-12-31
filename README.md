@@ -2,9 +2,9 @@
 
 Turns a link to a web page into a short, captioned walkthrough video: smooth zooms, a moving cursor and captions. It can also open tabs, type in a new task and drag things around, with soft sounds to match. It runs on GitHub's servers, so there's nothing to install.
 
-![A 27-second walkthrough of a sample planning dashboard, made by this project](docs/walkthrough.gif)
+[![A 27-second walkthrough of a sample planning dashboard, made by this project](docs/walkthrough.gif)](https://youtu.be/SR44DIOgRCo)
 
-The first video, a walkthrough of a [sample dashboard](https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb) (all tasks in it are made up). [Download it in full quality](https://github.com/Nqile/video-factory/raw/main/docs/walkthrough.mp4).
+The first video, a walkthrough of a [sample dashboard](https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb) (all tasks in it are made up). [Watch it on YouTube](https://youtu.be/SR44DIOgRCo) or [download it](https://github.com/Nqile/video-factory/raw/main/docs/walkthrough.mp4).
 
 ## More videos
 
@@ -12,27 +12,27 @@ These are short clips without sound. Each link has the whole video, with sound.
 
 ### Small Business OS
 
-![A new task gets its date by itself, shows up on the calendar, and another task is dragged to a new day](docs/small-business-os.gif)
+[![A new task gets its date by itself, shows up on the calendar, and another task is dragged to a new day](docs/small-business-os.gif)](https://youtu.be/lKvU32O6Rxg)
 
-A made-up design studio run from one page: adding a task, moving work around a calendar and a board, and end-of-day reports. [Download the 45-second video](https://github.com/Nqile/video-factory/raw/main/docs/small-business-os.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43b4b0c399c9817bbac9c20afbc523b7).
+A made-up design studio run from one page: adding a task, moving work around a calendar and a board, and end-of-day reports. [Watch the 45-second video on YouTube](https://youtu.be/lKvU32O6Rxg), [download it](https://github.com/Nqile/video-factory/raw/main/docs/small-business-os.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43b4b0c399c9817bbac9c20afbc523b7).
 
 ### Customer Service Coordinator OS
 
-![A visit is dragged to a later date on the calendar, and its late-equipment warning clears](docs/customer-service-coordinator.gif)
+[![A visit is dragged to a later date on the calendar, and its late-equipment warning clears](docs/customer-service-coordinator.gif)](https://youtu.be/L96ob5BvKV8)
 
-A made-up equipment installer serving two areas. It follows one late delivery from the first warning to the new date. [Download the 41-second video](https://github.com/Nqile/video-factory/raw/main/docs/customer-service-coordinator.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/4474b0c399c981f3ba0dfc990d872d2f).
+A made-up equipment installer serving two areas. It follows one late delivery from the first warning to the new date. [Watch the 41-second video on YouTube](https://youtu.be/L96ob5BvKV8), [download it](https://github.com/Nqile/video-factory/raw/main/docs/customer-service-coordinator.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/4474b0c399c981f3ba0dfc990d872d2f).
 
 ### Remittance App Comparison
 
-![A comparison table of three money transfer services, then notes on their screenshots](docs/remittance-app-comparison.gif)
+[![A comparison table of three money transfer services, then notes on their screenshots](docs/remittance-app-comparison.gif)](https://youtu.be/UObiWlv7xl4)
 
-A research report on sending $500 to the Philippines with three services, using prices from December 30, 2026. [Download the 32-second video](https://github.com/Nqile/video-factory/raw/main/docs/remittance-app-comparison.mp4) or [open the report](https://conscious-scapula-0c6.notion.site/4464b0c399c98198b0c3ff0ce40a7fbc).
+A research report on sending $500 to the Philippines with three services, using prices from December 30, 2026. [Watch the 32-second video on YouTube](https://youtu.be/UObiWlv7xl4), [download it](https://github.com/Nqile/video-factory/raw/main/docs/remittance-app-comparison.mp4) or [open the report](https://conscious-scapula-0c6.notion.site/4464b0c399c98198b0c3ff0ce40a7fbc).
 
 ### Founder Command Center
 
-![The evening report asks about the packaging, a decision comes with a recommendation, then the task is ticked off and leaves the list](docs/founder-command-center.gif)
+[![The evening report asks about the packaging, a decision comes with a recommendation, then the task is ticked off and leaves the list](docs/founder-command-center.gif)](https://youtu.be/b0jSg6ThXxw)
 
-A made-up e-commerce founder's week on one page: calls in both time zones, late suppliers being chased, and decisions that only need a yes or no. [Download the 45-second video](https://github.com/Nqile/video-factory/raw/main/docs/founder-command-center.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43a4b0c399c98174a346ce5c730911e1).
+A made-up e-commerce founder's week on one page: calls in both time zones, late suppliers being chased, and decisions that only need a yes or no. [Watch the 45-second video on YouTube](https://youtu.be/b0jSg6ThXxw), [download it](https://github.com/Nqile/video-factory/raw/main/docs/founder-command-center.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43a4b0c399c98174a346ce5c730911e1).
 
 The typing, ticking and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The last three were filmed from saved copies of their pages.
 
