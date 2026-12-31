@@ -35,7 +35,7 @@ def fix(plan, film, problems):
         elif p['kind'] == 'caption_too_fast' and sec < 8:
             sc['seconds'] = round(sec + 1, 2)
             done.append(f'scene {i + 1}: held 1 second longer')
-        elif p['kind'] == 'scene_too_slow' and sec > 3.4 and not sc.get('click'):
+        elif p['kind'] == 'scene_too_slow' and sec > 3.4 and not sc.get('steps'):
             sc['seconds'] = round(sec - .7, 2)
             done.append(f'scene {i + 1}: shortened')
         elif p['kind'] == 'caption_covers_subject' and sc.get('caption_at') != 'top':
@@ -71,11 +71,12 @@ def main():
         say(f"Opening {shots['url']}")
         s = capture.Session(shots['url'], out, shots.get('width', 1280), shots.get('as_of'), shots.get('timezone', 'Asia/Manila'), shots.get('hide', []), shots.get('dark', False))
         only = a.outline or shots.get('outline_only')
+        s.dress = {}
         outline = s.outline(offline=only)
         say(f"Read the page: \"{outline['title']}\", {len(outline['sections'])} sections, {s.height}px tall")
         if only:
             for n, t in enumerate(shots.get('look_at', []), 2):     # what's behind other view tabs
-                s.open_tab(t)
+                s.press(t, 'look_at')
                 s.outline(f'-{n}', offline=True)
                 say(f'Looked behind {json.dumps(t, ensure_ascii=False)}')
             s.close()
@@ -104,15 +105,15 @@ def main():
             if a.no_review:
                 break
             try:
-                r = gemini.review(video, [{'scene': i + 1, 'start': round(x['t0'], 1), 'end': round(x['t1'], 1), 'caption': x.get('caption', '')}
-                                          for i, x in enumerate(film.scenes)], shots.get('audience'))
+                r = gemini.review(video, [{'scene': x['scene'], 'start': round(x['t0'], 1), 'end': round(x['t1'], 1), 'caption': x['text']}
+                                          for x in film.says], shots.get('audience'))
             except gemini.GeminiError as e:
                 say(f'Gemini review skipped: {e}')
                 break
             say(f"Gemini ({r['model']}) scored take {turn} {r['score']}/10: {r['summary']}")
             for p in r['problems']:
                 say(f"  - scene {p['scene']}, {p['kind']}: {p['note']}")
-            changes = fix(plan, film, r['problems']) if turn == 1 else []
+            changes = fix(plan, film, r['problems']) if turn == 1 and shots.get('auto_fix', True) else []
             if not changes:
                 break
             say('Fixing: ' + '; '.join(changes))

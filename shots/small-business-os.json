@@ -4,7 +4,41 @@
   "audience": "a small business owner hiring an executive assistant to run their tasks, projects and calendar",
   "as_of": "2026-12-18T15:30",
   "timezone": "America/Los_Angeles",
-  "outline_only": true,
-  "look_at": [{"tab": "Board", "in": "Your assistant's schedule"}, {"tab": "Archive", "in": "Weekly reviews"}],
-  "scenes": []
+  "widths": {"Date": 160, "Done": 104, "Top 3": 108, "Open": 104},
+  "auto_fix": false,
+  "scenes": [
+    {"caption": "A whole design studio, run from one page",
+     "focus": {"top": true}},
+    {"caption": "Today's top 3, agreed on the daily call",
+     "focus": [{"section": "Today's top 3", "heading": true}, {"text": "Estimate", "in": "Today's top 3"}, {"text": "Approve December payroll", "in": "Today's top 3"}],
+     "cursor": {"text": "Approve Riverbend's final packaging design", "in": "Today's top 3"}},
+    {"focus": [{"section": "Tomorrow", "heading": true}, {"text": "Book the car's annual service", "in": "Tomorrow", "column": "Date"}, {"new_line": true, "in": "Tomorrow"}],
+     "do": [
+       {"add": "Order birthday flowers for Mia", "in": "Tomorrow", "fills": {"Date": "December 19, 2026"}, "calendar": {"in": "Calendar", "day": "2026-12-19"}, "caption": "New task under Tomorrow? Just type its name"},
+       {"mark": {"text": "Order birthday flowers for Mia", "in": "Tomorrow", "column": "Date"}, "caption": "The date fills itself in"}
+     ]},
+    {"caption": "...and it's already on the calendar",
+     "focus": [{"text": "Fix 3 broken links", "in": "Calendar", "item": true}, {"text": "Order birthday flowers for Mia", "in": "Calendar", "item": true}],
+     "highlight": {"text": "Order birthday flowers for Mia", "in": "Calendar", "item": true}},
+    {"caption": "The 22nd is packed? Drag a task to the 23rd",
+     "focus": [{"day": "2026-12-21", "in": "Calendar"}, {"day": "2026-12-23", "in": "Calendar"}],
+     "do": [
+       {"drag": {"text": "Book the menu photo shoot with Ana", "in": "Calendar"}, "to": {"day": "2026-12-23"}}
+     ]},
+    {"caption": "Decisions come with a recommendation",
+     "focus": [{"section": "Decisions for today's call", "heading": true}, {"text": "Fixed price at $3,900", "in": "Decisions for today's call", "column": "My recommendation"}, {"text": "Answer the lawyer's 3 questions", "in": "Decisions for today's call"}],
+     "cursor": {"text": "Fixed price at $3,900", "in": "Decisions for today's call"}},
+    {"caption": "Progress is counted from the linked tasks",
+     "focus": [{"section": "Open projects", "heading": true}, {"text": "Next due", "in": "Open projects"}, {"text": "Oakline: monthly SEO", "in": "Open projects"}],
+     "highlight": {"text": "25% (1 of 4)", "in": "Open projects", "column": "Progress"}},
+    {"caption": "Every day ends with a short report",
+     "focus": [{"section": "End-of-day reports", "heading": true}, {"text": "Fri Dec 18", "in": "End-of-day reports", "column": "Needs your answer"}],
+     "highlight": {"text": "1. Riverbend's design: yes or no", "in": "End-of-day reports"}},
+    {"caption": "One click switches from calendar to board",
+     "focus": [{"section": "Your assistant's schedule", "heading": true}, {"tab": "Board", "in": "Your assistant's schedule"}, {"day": "2026-12-05", "in": "Your assistant's schedule"}],
+     "do": [
+       {"open": {"tab": "Board", "in": "Your assistant's schedule"}, "focus": [{"section": "Your assistant's schedule", "heading": true}, {"text": "Riverbend label copy sign-off", "in": "Your assistant's schedule", "item": true}, {"text": "Send the holiday hours email", "in": "Your assistant's schedule", "item": true}]},
+       {"drag": {"text": "Send the holiday hours email", "in": "Your assistant's schedule"}, "to": {"column": "In progress"}, "caption": "Drag a card to update its status"}
+     ]}
+  ]
 }
