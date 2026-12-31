@@ -29,7 +29,9 @@
      "focus": [{"section": "Visits", "heading": true}, {"tab": "Calendar", "in": "Visits"}, {"text": "Orders needed", "in": "Visits"}],
      "do": [
        {"open": {"tab": "Calendar", "in": "Visits"}, "focus": [{"day": "2027-01-05", "in": "Visits"}, {"day": "2027-01-08", "in": "Visits"}]},
-       {"drag": {"text": "Holt: platform lift installation", "in": "Visits"}, "to": {"day": "2027-01-14"}, "caption": "Drag the visit to its new date", "changes": {"Wed Jan 6, 9:00 AM": "Thu Jan 14, 9:00 AM", "Arrives too late": "On the way"}, "focus": [{"day": "2027-01-13", "in": "Visits"}, {"day": "2027-01-15", "in": "Visits"}, {"day": "2027-01-21", "in": "Visits"}], "anchor": "top", "pad": 10, "zoom": 0.9},
+       {"drag": {"text": "Holt: platform lift installation", "in": "Visits"}, "to": {"day": "2027-01-14"}, "caption": "Drag the visit to its new date",
+        "changes": {"Wed Jan 6, 9:00 AM": "Thu Jan 14, 9:00 AM", "Arrives too late": "On the way"},
+        "focus": [{"day": "2027-01-13", "in": "Visits"}, {"day": "2027-01-15", "in": "Visits"}, {"day": "2027-01-21", "in": "Visits"}], "anchor": "top", "pad": 10, "zoom": 0.9},
        {"mark": {"text": "Holt: platform lift installation", "in": "Visits", "item": true}, "caption": "The warning clears by itself"}
      ]},
     {"caption": "Every call has a next step, so nobody's forgotten",

@@ -49,6 +49,14 @@ def aimed_at(row, page_w, page_h):
     return fit(row['focus_box'], page_w, page_h, row.get('zoom', 1.0), top, row.get('pad', 36))
 
 
+def pan(view, box, page_w, page_h):
+    """Slide a view to another box without zooming. It only moves sideways if the box isn't already in the picture that way."""
+    x, y, _ = fit(box, page_w, page_h)
+    w = view[2]
+    inside = box['x'] >= view[0] - w / 2 and box['x'] + box['w'] <= view[0] + w / 2
+    return view[0] if inside else min(max(x, w / 2), page_w - w / 2), y, w
+
+
 def travel(a, b, p, page_w):
     """The camera part of the way from one view to another: it backs off a little on long trips."""
     p = ease(p)
@@ -160,22 +168,21 @@ class Film:
             self.marks.append({'t0': ready, 't1': None, 'box': sc['highlight_box']})
         where = sc.get('caption_at')
         self._say(sc.get('caption'), t0 + (.25 if i == 0 else .45 if go else .1), where)
+        b = sc.get('cursor_box')
+        if b:                                                        # just under the words, so they stay readable
+            self._go((b['x'] + min(b['w'] * .8, 190), b['y'] + b['h'] * .92), t0 + .25, go + .35)
+        elif sc.get('highlight_box'):                                # just outside the outline
+            b = sc['highlight_box']
+            self._go((b['x'] + b['w'] * (.5 if b['w'] < view[2] * .5 else .9), b['y'] + b['h'] + 13), t0 + .25, go + .35)
+        elif isinstance(sc.get('focus'), dict) and sc['focus'].get('top'):
+            self._go((view[0] + view[2] * .455, view[1] - view[2] * .02), t0 + .25, go + .35)      # in the margin, off the text
+        elif not steps and sc.get('cursor') is not False:            # rest beside whatever the scene is about
+            b = sc['focus_box']
+            self._go((b['x'] + min(b['w'] * .42, 330), b['y'] + min(b['h'] * .6, view[2] * .3)), t0 + .25, go + .35)
         if not steps:
-            b = sc.get('cursor_box')
-            if b:                                                    # just under the words, so they stay readable
-                self._go((b['x'] + min(b['w'] * .8, 190), b['y'] + b['h'] * .92), t0 + .25, go + .35)
-            elif sc.get('highlight_box'):                            # just outside the outline
-                b = sc['highlight_box']
-                self._go((b['x'] + b['w'] * (.5 if b['w'] < view[2] * .5 else .9), b['y'] + b['h'] + 13), t0 + .25, go + .35)
-            elif isinstance(sc.get('focus'), dict) and sc['focus'].get('top'):
-                self._go((view[0] + view[2] * .455, view[1] - view[2] * .02), t0 + .25, go + .35)      # in the margin, off the text
-            elif sc.get('cursor') is not False:                      # rest beside whatever the scene is about
-                b = sc['focus_box']
-                self._go((b['x'] + min(b['w'] * .42, 330), b['y'] + min(b['h'] * .6, view[2] * .3)), t0 + .25, go + .35)
             end = ready + reading(sc.get('caption'))
             if sc.get('pan_to_box'):
-                v = fit(sc['pan_to_box'], self.pw, ph)
-                v = min(max(v[0], view[2] / 2), self.pw - view[2] / 2), v[1], view[2]
+                v = pan(view, sc['pan_to_box'], self.pw, ph)
                 self.moves.append({'t': ready + .7, 'dur': 1.5, 'view': v, 'ph': ph})
                 end = max(end + 1.2, ready + 2.9)
             self.stops.append((i, ready + .7))
@@ -234,7 +241,7 @@ class Film:
             self.stops.append((i, t - .08))
             self._show(st['after'], t + .06)
             t += .3
-            t += self._aim(st, t, ph) + .75
+            t += self._aim(st, t, ph) + (.75 if nxt else 1.5)        # time to take in what just opened
             self.stops.append((i, t - .1))
         elif kind == 'tick':
             self.stops.append((i, t - .08))

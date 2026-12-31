@@ -1,6 +1,6 @@
 # Video Factory
 
-Turns a link to a web page into a short, captioned walkthrough video: smooth zooms, a moving cursor, captions and a click. It runs on GitHub's servers, so there's nothing to install.
+Turns a link to a web page into a short, captioned walkthrough video: smooth zooms, a moving cursor and captions. It can also open tabs, type in a new task and drag things around. It runs on GitHub's servers, so there's nothing to install.
 
 ![A 27-second walkthrough of a sample planning dashboard, made by this project](docs/walkthrough.gif)
 
@@ -17,7 +17,7 @@ I wanted something simpler: give it a link, get a good video back.
 | | |
 | --- | --- |
 | **Elian** (me) | Set the goal and the requirements, turned down a first plan that needed too many tools, created the repository and the Gemini key, and limited the AI's access to this one repository |
-| **Claude** | Wrote the code and the shot list for the first video |
+| **Claude** | Wrote the code and the shot lists |
 | **Gemini** | Watches each video and reports problems. It can also write the shot list |
 
 I don't claim to have written the code. This project shows how I use AI to build a system: decide what's needed, set the limits, and check the result.
@@ -33,8 +33,8 @@ flowchart TD
   D -->|done| E[MP4 and report]
 ```
 
-1. **Capture** (`factory/capture.py`) opens the page, reads its headings and text, and photographs it.
-2. **Render** (`factory/render.py`) moves a camera over the photos and draws the cursor, captions and click.
+1. **Capture** (`factory/capture.py`) opens the page, reads its headings and text, acts out each step, and photographs it.
+2. **Render** (`factory/render.py`) moves a camera over the photos and draws the cursor, captions, typing and dragging.
 3. **Review** (`factory/gemini.py`) has Gemini watch the video. Simple problems, like small text or a caption that's too fast, are fixed and the video is rendered once more.
 
 The steps are always the same, so this is an automated workflow with AI steps, not an AI agent.
@@ -76,30 +76,68 @@ It's saved on a branch called `video/<name>`, with still frames (`stills.jpg`) a
     {"caption": "Today: what's due", "focus": {"section": "Today"}, "zoom": 1.2,
      "highlight": {"text": "Finish presentation", "in": "Today", "row": true}},
     {"caption": "Tick it, and it's gone", "focus": {"section": "Today"},
-     "click": {"target": {"text": "Confirm dentist", "in": "Today"}, "then": "remove"}}
+     "do": [{"tick": {"text": "Confirm dentist", "in": "Today"}, "then": "remove"}]}
   ]
 }
 ```
+
+### Pointing at things
 
 | To point at | Write |
 | --- | --- |
 | The top of the page | `{"top": true}` |
 | A section | `{"section": "Heading"}` |
+| Just its heading | `{"section": "Heading", "heading": true}` |
 | Some text | `{"text": "words", "in": "Heading"}` |
+| The whole row or card it's in | add `"row": true` or `"item": true` |
+| One column of its row | add `"column": "Date"` |
+| A view tab | `{"tab": "Board", "in": "Heading"}` |
+| A day on a calendar | `{"day": "2026-12-23", "in": "Heading"}` |
 | Anything else | `{"selector": "css"}` |
 | Several things together | a list of these |
 
-**Optional for the video:** `as_of` films the page as if it were that date, which helps with pages that show due dates.
+### Acting things out
 
-**Optional for each scene:** `seconds`, `zoom`, `highlight`, `cursor`, `pan_to`, and `caption_at: "top"`.
+Give a scene a `do` list. The steps happen in order, and each one can have its own `caption`.
 
-Five to seven scenes with captions under 48 characters works well. See [the first video's shot list](shots/accountability-dashboard.json) for a full example.
+| To | Write |
+| --- | --- |
+| Open a tab or toggle | `{"open": {"tab": "Board", "in": "Schedule"}}` |
+| Tick something off | `{"tick": {"text": "Confirm dentist", "in": "Today"}, "then": "remove"}` |
+| Add a task | `{"add": "Order flowers", "in": "Tomorrow", "fills": {"Date": "December 19, 2026"}}` |
+| Drag to another day | `{"drag": {"text": "Photo shoot", "in": "Calendar"}, "to": {"day": "2026-12-23"}}` |
+| Drag to another column | `{"drag": {"text": "Holiday email", "in": "Schedule"}, "to": {"column": "In progress"}}` |
+| Outline something | `{"mark": {"text": "Holiday email", "in": "Schedule", "item": true}}` |
+| Pause | `{"wait": 1}` |
+
+- `fills` is what the other columns of a new task show. Add `"calendar": {"in": "Calendar", "day": "2026-12-19"}` to put it on a calendar too.
+- `changes` is what a drag changes on the item, like `{"Jan 6": "Jan 14"}`.
+- `open`, `drag` and `mark` can move the camera with their own `focus`.
+
+Adding, dragging and view tabs were built for Notion pages. Everything else should work on other sites too.
+
+### Options
+
+**For the video:**
+
+| Option | What it does |
+| --- | --- |
+| `as_of` | Films the page as if it were that date, which helps with pages that show due dates |
+| `timezone` | The time zone for that date. It's `Asia/Manila` if you leave it out |
+| `widths` | Makes columns wider in the video, so words aren't cut off: `{"Date": 160}` |
+| `replace` | Swaps words in the video, like a company's name: `{"Acme": "Sample"}` |
+| `auto_fix` | `false` keeps your timing and zoom, whatever Gemini says |
+
+**For each scene:** `seconds`, `zoom`, `highlight`, `cursor`, `pan_to`, and `caption_at: "top"`.
+
+Five to seven scenes with captions under 48 characters works well. A tool with tabs, a calendar and a board needs up to nine. For full examples, see the shot lists for [the first video](shots/accountability-dashboard.json) and [a small business dashboard](shots/small-business-os.json), which uses most of the steps above.
 
 ## Good to know
 
 - **Public pages only.** It can't sign in to anything.
 - **Don't film private information.** The page's text or image and the finished video are sent to Gemini, and videos are saved in the repository.
-- **Clicks are staged.** They happen on a picture of the page and never change the real tool. Adding `"effect": "real"` to a click presses the actual button instead.
+- **Only `open` presses anything for real.** Use it for tabs and toggles, which just change the view.
+- **Ticking, adding and dragging are staged.** They happen on a picture of the page and never change the real tool. That means a video can show anything, so only act out what the tool really does.
 - **Gemini's score is only a guide.** It gave the first video 9/10, but a person should still watch every video before sending it.
 - **Nothing updates by itself.** The Python packages and the checkout action are pinned to exact versions.
 
