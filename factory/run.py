@@ -71,6 +71,7 @@ def main():
         say(f"Opening {shots['url']}")
         s = capture.Session(shots['url'], out, shots.get('width', 1280), shots.get('as_of'), shots.get('timezone', 'Asia/Manila'), shots.get('hide', []), shots.get('dark', False))
         only = a.outline or shots.get('outline_only')
+        s.touch_up(shots)
         outline = s.outline(offline=only)
         say(f"Read the page: \"{outline['title']}\", {len(outline['sections'])} sections, {s.height}px tall")
         if only:

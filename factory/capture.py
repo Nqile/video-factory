@@ -24,8 +24,12 @@ WATCHERS = '''(() => { const W = window.MutationObserver, all = window.__vfWatch
     window.MutationObserver = class extends W { constructor(f) { super(f); all.push(this); } }; })()'''
 
 
+BOT_CHECK = '''() => document.body.innerText.length < 1500 && (/^(just a moment|attention required)/i.test(document.title)
+    || !!document.querySelector('#challenge-form, #challenge-running, iframe[src*="challenges.cloudflare.com"]'))'''
+
+
 class ShotListError(Exception):
-    """The shot list asks for something that isn't on the page."""
+    """The page can't be filmed, or the shot list asks for something that isn't on it."""
 
 
 def _tall_viewport(page, width):
@@ -84,6 +88,8 @@ class Session:
         except Exception:
             pass  # some sites never go quiet
         page.wait_for_timeout(3000)
+        if page.evaluate(BOT_CHECK):          # leave these checks alone and say so
+            raise ShotListError('the site showed a bot check instead of the page, so it was not filmed')
         page.add_style_tag(content=','.join([*HIDE, *hide]) + '{display:none!important} *{caret-color:transparent!important} ::-webkit-scrollbar{display:none}'
                            + ('.notion-app-inner *:not(code):not(pre *){font-family:Inter,"Noto Color Emoji",sans-serif!important}' if 'notion' in url.split('/')[2] else ''))
         self.height = _tall_viewport(page, width)
@@ -117,6 +123,11 @@ class Session:
         self.page.wait_for_timeout(150)
         return r
 
+    def touch_up(self, shots):
+        """Do this before anything is saved, so swapped words stay out of the report too."""
+        self.touches = {k: shots[k] for k in ('widths', 'replace') if shots.get(k)}
+        self._touch_up()
+
     def _touch_up(self):
         """Small touches for the camera: view icons put back, wider columns, words swapped. Then wait until nothing moves."""
         self.page.evaluate('t => { __vf.repair(); if (t.replace) __vf.reword(t.replace); if (t.widths) __vf.widen(t.widths); }', self.touches)
@@ -130,9 +141,7 @@ class Session:
             self.page.wait_for_timeout(500)
 
     def prepare(self, shots):
-        """Get the page ready, and draw the "+ New" line that public pages hide."""
-        self.touches = {k: shots[k] for k in ('widths', 'replace') if shots.get(k)}
-        self._touch_up()
+        """Draw the "+ New" line that public pages hide."""
         for sc in shots['scenes']:
             for st in sc.get('do', []):
                 if 'add' in st:

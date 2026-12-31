@@ -191,11 +191,10 @@
   }
   function reword(pairs) {   // for example, leave a company's name out of the video. /Between slashes/ is a pattern.
     (window.__vfWatchers || []).forEach(o => o.disconnect());
-    let n = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (w.nextNode()) for (const [a, b] of Object.entries(pairs)) {
-      const was = w.currentNode.nodeValue, is = was.replace(/^\/.+\/$/.test(a) ? new RegExp(a.slice(1, -1), 'g') : a, b);
-      if (is !== was) { w.currentNode.nodeValue = is; n++; } }
-    return n;
+    const swap = s => Object.entries(pairs).reduce((t, [a, b]) => t.replaceAll(/^\/.+\/$/.test(a) ? new RegExp(a.slice(1, -1), 'g') : a, b), s);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const was = w.currentNode.nodeValue, is = swap(was); if (is !== was) w.currentNode.nodeValue = is; }
+    document.title = swap(document.title);
   }
   function repair() {   // Notion's public pages try to load an emoji view icon as a picture and show a gap: put the emoji back
     let n = 0;

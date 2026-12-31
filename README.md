@@ -135,6 +135,7 @@ Five to seven scenes with captions under 48 characters works well. A tool with t
 ## Good to know
 
 - **Public pages only.** It can't sign in to anything.
+- **Some sites check for bots.** If a "Just a moment..." page comes up instead of the real one, nothing is filmed and the last good video is kept. The code doesn't try to get past these checks.
 - **Don't film private information.** The page's text or image and the finished video are sent to Gemini, and videos are saved in the repository.
 - **Only `open` presses anything for real.** Use it for tabs and toggles, which just change the view.
 - **Ticking, adding and dragging are staged.** They happen on a picture of the page and never change the real tool. That means a video can show anything, so only act out what the tool really does.
