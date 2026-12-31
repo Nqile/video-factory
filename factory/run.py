@@ -68,14 +68,14 @@ def add_sound(video, line, want, say):
         sound.remove(video)
         return say('No sound, as the shot list asks')
     sound.add(video, line, want)
-    say(f"Added sound: {sound.count(line)}{', and quiet music' if isinstance(want, dict) and want.get('music') else ''}")
+    say(f"Added sound: {sound.count(line)}{', and quiet music' if sound.music_level(want) else ''}")
 
 
 def watch(video, says, shots, turn, say):
     """Have Gemini watch the video. Returns the problems it found, or None if it couldn't."""
     want = shots.get('sound', True)
     try:
-        r = gemini.review(video, says, shots.get('audience'), '' if want is False else 'music' if isinstance(want, dict) and want.get('music') else 'effects')
+        r = gemini.review(video, says, shots.get('audience'), '' if want is False else 'music' if sound.music_level(want) else 'effects')
     except gemini.GeminiError as e:
         return say(f'Gemini review skipped: {e}')
     say(f"Gemini ({r['model']}) scored take {turn} {r['score']}/10: {r['summary']}")

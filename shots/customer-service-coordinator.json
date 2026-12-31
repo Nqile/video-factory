@@ -6,7 +6,7 @@
   "timezone": "America/New_York",
   "widths": {"Date": 160, "Done": 104, "Open": 104},
   "auto_fix": false,
-  "sound": true,
+  "sound": {"music": true},
   "scenes": [
     {"caption": "Customer service for two areas, on one page",
      "focus": {"top": true}},

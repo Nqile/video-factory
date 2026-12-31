@@ -1,4 +1,4 @@
-"""Give a finished video sound: soft clicks, typing, drags and camera moves, and quiet music if you ask for it.
+"""Give a finished video sound: soft clicks, typing, drags and camera moves, over quiet music.
 
 Every sound is made here from sine waves and noise. So there are no sound files, no extra packages and no licenses to check.
 The film says when each thing happens (Film.timeline), and this puts a sound at that moment. The picture is never touched.
@@ -11,7 +11,7 @@ import numpy as np
 
 RATE = 48000
 LEVEL = {'click': .24, 'key': .085, 'enter': .15, 'lift': .17, 'drop': .26, 'cheer': .10, 'move': .045}     # loudest point of each sound; 1 is the maximum
-MUSIC = -20.0        # how loud the music is, in LUFS. Most music online is about -14, so this stays in the background
+MUSIC = -32.0        # how loud the music is, in LUFS. At -20 it drowned out the clicks and typing, so it sits well under them
 CEILING = .84        # nothing goes above this (-1.5 dB), so it never distorts
 CHORDS = [(48, 55, 59, 62, 64), (45, 55, 59, 60, 64), (41, 57, 60, 64, 67), (43, 55, 59, 62, 64)]           # C, A minor, F, G, close together
 
@@ -180,13 +180,18 @@ def loudness(x):
     return -.691 + 10 * np.log10((y ** 2).mean(0).sum() + 1e-12)
 
 
+def music_level(want):
+    """Music is on unless the shot list says {"music": false}. A number makes it quieter or louder."""
+    much = want.get('music', True) if isinstance(want, dict) else want is not False
+    return float(much)
+
+
 def mix(line, want=None):
     """The whole soundtrack, as numbers between -1 and 1."""
-    want = want if isinstance(want, dict) else {}
+    much, want = music_level(want), want if isinstance(want, dict) else {}
     out = effects(line, np.random.default_rng(7)) * float(want.get('effects', 1))
-    if want.get('music'):
+    if much:
         tune = music(line['length'], np.random.default_rng(11))
-        much = 1.0 if want['music'] is True else float(want['music'])
         out = out + tune * 10 ** ((MUSIC - loudness(tune)) / 20) * much
     return out * min(1, CEILING / max(1e-9, np.abs(out).max()))
 

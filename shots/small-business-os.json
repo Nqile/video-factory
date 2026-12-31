@@ -6,7 +6,7 @@
   "timezone": "America/Los_Angeles",
   "widths": {"Date": 160, "Done": 104, "Top 3": 108, "Open": 104},
   "auto_fix": false,
-  "sound": true,
+  "sound": {"music": true},
   "scenes": [
     {"caption": "A whole design studio, run from one page",
      "focus": {"top": true}},

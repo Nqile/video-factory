@@ -153,9 +153,9 @@ Adding, dragging and view tabs were built for Notion pages. Everything else shou
 | `widths` | Makes columns wider in the video, so words aren't cut off: `{"Date": 160}` |
 | `replace` | Swaps words in the video, like a company's name: `{"Acme": "Sample"}` |
 | `auto_fix` | `false` keeps your timing and zoom, whatever Gemini says |
-| `sound` | Effects are on by default. `{"music": true}` adds quiet music, and `false` makes the video silent |
+| `sound` | Effects and quiet music are on by default. `{"music": false}` keeps only the effects, and `false` makes the video silent |
 
-To make the music or effects quieter or louder, use numbers: `{"music": 0.5, "effects": 1.5}`. If `sound` is the only thing you change, the finished picture is kept and only the sound is made again.
+To make the music or effects quieter or louder, use numbers: `{"music": 2, "effects": 0.5}` doubles the music and halves the effects. If `sound` is the only thing you change, the finished picture is kept and only the sound is made again.
 
 **For each scene:** `seconds`, `zoom`, `highlight`, `cursor`, `pan_to`, and `caption_at: "top"`.
 
