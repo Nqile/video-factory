@@ -20,7 +20,7 @@ A made-up design studio run from one page: adding a task, moving work around a c
 
 ![A visit is dragged to a later date on the calendar, and its late-equipment warning clears](docs/customer-service-coordinator.gif)
 
-A made-up equipment installer serving two areas. It follows one late delivery from the first warning to the new date. [Download the 41-second video](https://github.com/Nqile/video-factory/raw/main/docs/customer-service-coordinator.mp4).
+A made-up equipment installer serving two areas. It follows one late delivery from the first warning to the new date. [Download the 41-second video](https://github.com/Nqile/video-factory/raw/main/docs/customer-service-coordinator.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/4474b0c399c981f3ba0dfc990d872d2f).
 
 ### Remittance App Comparison
 

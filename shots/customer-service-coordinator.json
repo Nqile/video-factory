@@ -1,14 +1,10 @@
 {
   "name": "customer-service-coordinator",
-  "url": "https://conscious-scapula-0c6.notion.site/4474b0c399c981a6997ceed324a35c20",
+  "url": "https://conscious-scapula-0c6.notion.site/4474b0c399c981f3ba0dfc990d872d2f",
   "audience": "an owner hiring a customer service coordinator to run visits, orders and calls",
   "as_of": "2026-12-31T10:00",
   "timezone": "America/New_York",
   "widths": {"Date": 160, "Done": 104, "Open": 104},
-  "replace": {
-    "/Coordinator.Administrator OS for \\w+ \\(Sample\\)/": "Coordinator OS (Sample)",
-    "/A sample operating system made for \\w+/": "A sample operating system"
-  },
   "auto_fix": false,
   "scenes": [
     {"caption": "Customer service for two areas, on one page",
