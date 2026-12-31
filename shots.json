@@ -1,0 +1,219 @@
+{
+  "name": "customer-service-coordinator",
+  "url": "https://conscious-scapula-0c6.notion.site/4474b0c399c981f3ba0dfc990d872d2f",
+  "audience": "an owner hiring a customer service coordinator to run visits, orders and calls",
+  "as_of": "2026-12-31T10:00",
+  "timezone": "America/New_York",
+  "widths": {
+    "Date": 160,
+    "Done": 104,
+    "Open": 104
+  },
+  "auto_fix": false,
+  "sound": {
+    "music": true
+  },
+  "scenes": [
+    {
+      "caption": "Customer service for two areas, on one page",
+      "focus": {
+        "top": true
+      }
+    },
+    {
+      "caption": "Every visit, and whether its equipment is ready",
+      "focus": [
+        {
+          "section": "Visits",
+          "heading": true
+        },
+        {
+          "text": "Holt: new installation slot",
+          "in": "Visits",
+          "column": "Status"
+        }
+      ],
+      "do": [
+        {
+          "open": {
+            "tab": "At risk",
+            "in": "Visits"
+          },
+          "caption": "One tab shows only what's at risk"
+        },
+        {
+          "mark": {
+            "text": "Holt: platform lift installation",
+            "in": "Visits",
+            "column": "Equipment"
+          },
+          "caption": "Mr. Holt's lift won't make his January 6 visit"
+        }
+      ]
+    },
+    {
+      "caption": "The vendor moved its delivery to January 12",
+      "focus": [
+        {
+          "section": "Purchase orders",
+          "heading": true
+        },
+        {
+          "text": "PO-2103",
+          "in": "Purchase orders",
+          "column": "Visits"
+        }
+      ],
+      "highlight": [
+        {
+          "text": "PO-2103",
+          "in": "Purchase orders",
+          "column": "Order"
+        },
+        {
+          "text": "PO-2103",
+          "in": "Purchase orders",
+          "column": "Expected"
+        }
+      ]
+    },
+    {
+      "caption": "The owner gets one question, with an answer ready",
+      "focus": [
+        {
+          "section": "Decisions for today's call",
+          "heading": true
+        },
+        {
+          "text": "Decide: move Holt's installation",
+          "in": "Decisions for today's call",
+          "column": "My recommendation"
+        },
+        {
+          "text": "Decide: one phone number",
+          "in": "Decisions for today's call"
+        }
+      ],
+      "highlight": {
+        "text": "Decide: move Holt's installation",
+        "in": "Decisions for today's call",
+        "column": "My recommendation"
+      }
+    },
+    {
+      "caption": "They say yes? Switch to the calendar",
+      "focus": [
+        {
+          "section": "Visits",
+          "heading": true
+        },
+        {
+          "tab": "Calendar",
+          "in": "Visits"
+        },
+        {
+          "text": "Orders needed",
+          "in": "Visits"
+        }
+      ],
+      "do": [
+        {
+          "open": {
+            "tab": "Calendar",
+            "in": "Visits"
+          },
+          "focus": [
+            {
+              "day": "2027-01-05",
+              "in": "Visits"
+            },
+            {
+              "day": "2027-01-08",
+              "in": "Visits"
+            }
+          ]
+        },
+        {
+          "drag": {
+            "text": "Holt: platform lift installation",
+            "in": "Visits"
+          },
+          "to": {
+            "day": "2027-01-14"
+          },
+          "caption": "Drag the visit to its new date",
+          "changes": {
+            "Wed Jan 6, 9:00 AM": "Thu Jan 14, 9:00 AM",
+            "Arrives too late": "On the way"
+          },
+          "focus": [
+            {
+              "day": "2027-01-13",
+              "in": "Visits"
+            },
+            {
+              "day": "2027-01-15",
+              "in": "Visits"
+            },
+            {
+              "day": "2027-01-21",
+              "in": "Visits"
+            }
+          ],
+          "anchor": "top",
+          "pad": 10,
+          "zoom": 0.9
+        },
+        {
+          "mark": {
+            "text": "Holt: platform lift installation",
+            "in": "Visits",
+            "item": true
+          },
+          "caption": "The warning clears by itself"
+        }
+      ]
+    },
+    {
+      "caption": "Every call has a next step, so nobody's forgotten",
+      "focus": [
+        {
+          "section": "Calls and texts",
+          "heading": true
+        },
+        {
+          "text": "Is Wednesday's installation",
+          "in": "Calls and texts",
+          "column": "Next step"
+        },
+        {
+          "text": "Holt's platform lift is delayed",
+          "in": "Calls and texts"
+        }
+      ],
+      "highlight": {
+        "text": "Is Wednesday's installation",
+        "in": "Calls and texts",
+        "column": "Next step"
+      }
+    },
+    {
+      "caption": "And every day ends with a short report",
+      "focus": [
+        {
+          "section": "End-of-day reports",
+          "heading": true
+        },
+        {
+          "text": "Wed Dec 30",
+          "in": "End-of-day reports",
+          "column": "Done today"
+        }
+      ],
+      "highlight": {
+        "text": "Can I move Holt's installation",
+        "in": "End-of-day reports"
+      }
+    }
+  ]
+}
