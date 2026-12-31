@@ -1,0 +1,181 @@
+{
+ "length": 45.4,
+ "events": [
+  {
+   "t": 2.967,
+   "kind": "move",
+   "span": 1.097,
+   "size": 1,
+   "side": -0.055
+  },
+  {
+   "t": 7.0,
+   "kind": "move",
+   "span": 0.895,
+   "size": 0.557,
+   "side": -0.112
+  },
+  {
+   "t": 9.025,
+   "kind": "click"
+  },
+  {
+   "t": 9.575,
+   "kind": "typing",
+   "span": 1.74,
+   "letters": 30,
+   "done": 11.615
+  },
+  {
+   "t": 11.755,
+   "kind": "cheer"
+  },
+  {
+   "t": 14.8,
+   "kind": "move",
+   "span": 1.26,
+   "size": 1,
+   "side": 0.635
+  },
+  {
+   "t": 18.767,
+   "kind": "move",
+   "span": 0.916,
+   "size": 0.979,
+   "side": -0.387
+  },
+  {
+   "t": 20.72,
+   "kind": "lift"
+  },
+  {
+   "t": 22.15,
+   "kind": "drop"
+  },
+  {
+   "t": 23.533,
+   "kind": "move",
+   "span": 1.075,
+   "size": 1,
+   "side": 0.09
+  },
+  {
+   "t": 27.367,
+   "kind": "move",
+   "span": 0.921,
+   "size": 0.551,
+   "side": 0.022
+  },
+  {
+   "t": 31.333,
+   "kind": "move",
+   "span": 0.954,
+   "size": 0.658,
+   "side": -0.002
+  },
+  {
+   "t": 35.4,
+   "kind": "click"
+  },
+  {
+   "t": 37.4,
+   "kind": "move",
+   "span": 1.024,
+   "size": 0.96,
+   "side": -0.016
+  },
+  {
+   "t": 39.42,
+   "kind": "click"
+  },
+  {
+   "t": 39.72,
+   "kind": "move",
+   "span": 0.88,
+   "size": 0.105,
+   "side": 0.003
+  },
+  {
+   "t": 42.52,
+   "kind": "lift"
+  },
+  {
+   "t": 44.07,
+   "kind": "drop"
+  }
+ ],
+ "captions": [
+  {
+   "scene": 1,
+   "start": 0.25,
+   "end": 2.97,
+   "caption": "A whole design studio, run from one page"
+  },
+  {
+   "scene": 2,
+   "start": 3.42,
+   "end": 7.0,
+   "caption": "Today's top 3, agreed on the daily call"
+  },
+  {
+   "scene": 3,
+   "start": 8.05,
+   "end": 12.29,
+   "caption": "New task under Tomorrow? Just type its name"
+  },
+  {
+   "scene": 4,
+   "start": 12.29,
+   "end": 14.8,
+   "caption": "The date fills itself in"
+  },
+  {
+   "scene": 5,
+   "start": 15.25,
+   "end": 18.77,
+   "caption": "...and it's already on the calendar"
+  },
+  {
+   "scene": 6,
+   "start": 19.22,
+   "end": 23.53,
+   "caption": "The 22nd is packed? Drag a task to the 23rd"
+  },
+  {
+   "scene": 7,
+   "start": 23.98,
+   "end": 27.37,
+   "caption": "Decisions come with a recommendation"
+  },
+  {
+   "scene": 8,
+   "start": 27.82,
+   "end": 31.33,
+   "caption": "Progress is counted from the linked tasks"
+  },
+  {
+   "scene": 9,
+   "start": 31.78,
+   "end": 34.45,
+   "caption": "Every day ends with a short report"
+  },
+  {
+   "scene": 10,
+   "start": 34.45,
+   "end": 37.47,
+   "caption": "Older ones move to the Archive tab"
+  },
+  {
+   "scene": 11,
+   "start": 37.92,
+   "end": 41.57,
+   "caption": "One click switches from calendar to board"
+  },
+  {
+   "scene": 12,
+   "start": 41.57,
+   "end": 45.5,
+   "caption": "Drag a card to update its status"
+  }
+ ]
+}
