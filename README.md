@@ -6,6 +6,30 @@ Turns a link to a web page into a short, captioned walkthrough video: smooth zoo
 
 The first video, a walkthrough of a [sample dashboard](https://conscious-scapula-0c6.notion.site/4394b0c399c981419e2ceb964e7a79fb) (all tasks in it are made up). [Download it in full quality](https://github.com/Nqile/video-factory/raw/main/docs/walkthrough.mp4).
 
+## More videos
+
+These are short clips. Each link has the whole video.
+
+### Small Business OS
+
+![A new task gets its date by itself, shows up on the calendar, and another task is dragged to a new day](docs/small-business-os.gif)
+
+A made-up design studio run from one page: adding a task, moving work around a calendar and a board, and end-of-day reports. [Download the 45-second video](https://github.com/Nqile/video-factory/raw/main/docs/small-business-os.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43b4b0c399c9817bbac9c20afbc523b7).
+
+### Customer Service Coordinator OS
+
+![A visit is dragged to a later date on the calendar, and its late-equipment warning clears](docs/customer-service-coordinator.gif)
+
+A made-up equipment installer serving two areas. It follows one late delivery from the first warning to the new date. [Download the 41-second video](https://github.com/Nqile/video-factory/raw/main/docs/customer-service-coordinator.mp4).
+
+### Remittance App Comparison
+
+![A comparison table of three money transfer services, then notes on their screenshots](docs/remittance-app-comparison.gif)
+
+A research report on sending $500 to the Philippines with three services, using prices from December 30, 2026. [Download the 32-second video](https://github.com/Nqile/video-factory/raw/main/docs/remittance-app-comparison.mp4) or [open the report](https://conscious-scapula-0c6.notion.site/4464b0c399c98198b0c3ff0ce40a7fbc).
+
+The typing and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The last two were filmed from saved copies of their pages.
+
 ## Why I made it
 
 I build sample dashboards for job applications, and a short video shows them better than a link. The first video was edited with AI frame by frame, which was slow and used up most of a session.
@@ -154,7 +178,7 @@ Five to seven scenes with captions under 48 characters works well. A tool with t
 | `.github/workflows/make-video.yml` | The automation that runs everything |
 | `factory/` | The code for capturing, rendering and reviewing |
 | `shots/` | Shot lists, one per video |
-| `docs/` | The sample video for this page |
+| `docs/` | The sample videos for this page |
 | `CLAUDE.md` | Instructions for Claude |
 
 Caption font: Inter (SIL Open Font License).
