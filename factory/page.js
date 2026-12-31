@@ -189,11 +189,6 @@
     });
     return n;
   }
-  function reword(pairs) {   // for example, leave a company's name out of the video
-    let n = 0; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (w.nextNode()) for (const [a, b] of Object.entries(pairs)) if (w.currentNode.nodeValue.includes(a)) { w.currentNode.nodeValue = w.currentNode.nodeValue.replaceAll(a, b); n++; }
-    return n;
-  }
   function repair() {   // Notion's public pages try to load an emoji view icon as a picture and show a gap: put the emoji back
     let n = 0;
     for (const e of document.querySelectorAll('[style*="mask"]')) {
@@ -217,6 +212,6 @@
     }
     return out;
   }
-  window.__vf = { resolve, tick, removeRow, fade, moveItem, moveCard, newLine, addRow, typed, entered, addItem, widen, reword, repair, outline };
+  window.__vf = { resolve, tick, removeRow, fade, moveItem, moveCard, newLine, addRow, typed, entered, addItem, widen, repair, outline };
   repair();
 })();

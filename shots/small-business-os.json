@@ -27,13 +27,16 @@
      ]},
     {"caption": "Decisions come with a recommendation",
      "focus": [{"section": "Decisions for today's call", "heading": true}, {"text": "Fixed price at $3,900", "in": "Decisions for today's call", "column": "My recommendation"}, {"text": "Answer the lawyer's 3 questions", "in": "Decisions for today's call"}],
-     "cursor": {"text": "Fixed price at $3,900", "in": "Decisions for today's call"}},
+     "highlight": {"text": "Fixed price at $3,900", "in": "Decisions for today's call", "column": "My recommendation"}},
     {"caption": "Progress is counted from the linked tasks",
      "focus": [{"section": "Open projects", "heading": true}, {"text": "Next due", "in": "Open projects"}, {"text": "Oakline: monthly SEO", "in": "Open projects"}],
      "highlight": {"text": "25% (1 of 4)", "in": "Open projects", "column": "Progress"}},
     {"caption": "Every day ends with a short report",
      "focus": [{"section": "End-of-day reports", "heading": true}, {"text": "Fri Dec 18", "in": "End-of-day reports", "column": "Needs your answer"}],
-     "highlight": {"text": "1. Riverbend's design: yes or no", "in": "End-of-day reports"}},
+     "highlight": {"text": "1. Riverbend's design: yes or no", "in": "End-of-day reports"},
+     "do": [
+       {"open": {"tab": "Archive", "in": "End-of-day reports"}, "caption": "Older ones move to the Archive tab"}
+     ]},
     {"caption": "One click switches from calendar to board",
      "focus": [{"section": "Your assistant's schedule", "heading": true}, {"tab": "Board", "in": "Your assistant's schedule"}, {"day": "2026-12-05", "in": "Your assistant's schedule"}],
      "do": [

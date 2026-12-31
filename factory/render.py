@@ -156,6 +156,8 @@ class Film:
         if not self.shows:
             self.shows.append({'t': 0.0, 'dur': 0, 'how': 'cut', 'to': sc['state']})
         steps, ready = sc.get('steps') or [], t0 + go
+        if sc.get('highlight_box'):
+            self.marks.append({'t0': ready, 't1': None, 'box': sc['highlight_box']})
         where = sc.get('caption_at')
         self._say(sc.get('caption'), t0 + (.25 if i == 0 else .45 if go else .1), where)
         if not steps:
@@ -164,7 +166,7 @@ class Film:
                 self._go((b['x'] + min(b['w'] * .8, 190), b['y'] + b['h'] * .92), t0 + .25, go + .35)
             elif sc.get('highlight_box'):                            # just outside the outline
                 b = sc['highlight_box']
-                self._go((b['x'] + min(b['w'] * .5, 260), b['y'] + b['h'] + 13), t0 + .25, go + .35)
+                self._go((b['x'] + b['w'] * (.5 if b['w'] < view[2] * .5 else .9), b['y'] + b['h'] + 13), t0 + .25, go + .35)
             elif isinstance(sc.get('focus'), dict) and sc['focus'].get('top'):
                 self._go((view[0] + view[2] * .455, view[1] - view[2] * .02), t0 + .25, go + .35)      # in the margin, off the text
             elif sc.get('cursor') is not False:                      # rest beside whatever the scene is about
@@ -188,8 +190,6 @@ class Film:
             end = max(end, 2.6)
         t1 = t0 + float(sc['seconds']) if sc.get('seconds') and t0 + float(sc['seconds']) > (t if steps else 0) else end
         t1 = round(t1 * FPS) / FPS
-        if sc.get('highlight_box'):
-            self.marks.append({'t0': ready, 't1': t1, 'box': sc['highlight_box']})
         for m in [*self.marks, *self.says]:
             m['t1'] = t1 if m.get('t1') is None else m['t1']
         self.scenes.append({**sc, 't0': t0, 't1': t1, 'dur': t1 - t0})
@@ -227,6 +227,9 @@ class Film:
             self._go(middle(st['at_box']) if kind != 'add' else (st['at_box']['x'] + st['at_box']['w'] * .62, st['at_box']['y'] + st['at_box']['h'] * .56), t, POINT)
             t += POINT + .18
             self.clicks.append(t)
+        if kind in ('open', 'tick', 'add', 'drag'):                  # an outline goes away once the page changes under it
+            for m in self.marks:
+                m['t1'] = t if m['t1'] is None else m['t1']
         if kind == 'open':
             self.stops.append((i, t - .08))
             self._show(st['after'], t + .06)
@@ -483,7 +486,7 @@ class Film:
 
     def _part(self, path, a, b):
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-               '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p',
+               '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
                '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', str(path)]
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for n in range(a, b):

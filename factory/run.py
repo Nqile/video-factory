@@ -69,9 +69,8 @@ def main():
     ok = False
     try:
         say(f"Opening {shots['url']}")
-        s = capture.Session(shots['url'], out, shots.get('width', 1280), shots.get('as_of'), shots.get('timezone', 'Asia/Manila'), shots.get('hide', []), shots.get('dark', False))
+        s = capture.Session(shots['url'], out, shots.get('width', 1280), shots.get('as_of'), shots.get('timezone', 'Asia/Manila'), shots.get('hide', []), shots.get('dark', False), shots.get('replace'))
         only = a.outline or shots.get('outline_only')
-        s.dress = {}
         outline = s.outline(offline=only)
         say(f"Read the page: \"{outline['title']}\", {len(outline['sections'])} sections, {s.height}px tall")
         if only:

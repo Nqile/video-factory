@@ -59,11 +59,12 @@ def _find(page, target, where):
 
 
 class Session:
-    def __init__(self, url, out, width=1280, as_of=None, timezone='Asia/Manila', hide=(), dark=False):
-        self.out, self.width = pathlib.Path(out), width
+    def __init__(self, url, out, width=1280, as_of=None, timezone='Asia/Manila', hide=(), dark=False, replace=None):
+        self.out, self.width, self.widths = pathlib.Path(out), width, None
         self.out.mkdir(parents=True, exist_ok=True)
         self.pw = sync_playwright().start()
-        self.browser = self.pw.chromium.launch(channel=os.environ.get('VF_BROWSER'))
+        # without this, letters are spaced unevenly on the server
+        self.browser = self.pw.chromium.launch(channel=os.environ.get('VF_BROWSER'), args=['--font-render-hinting=none'])
         ctx = self.browser.new_context(viewport={'width': width, 'height': 900}, device_scale_factor=SCALE,
                                        timezone_id=timezone, locale='en-US', color_scheme='dark' if dark else 'light',
                                        reduced_motion='reduce')
@@ -71,6 +72,8 @@ class Session:
         if as_of:
             when = dt.datetime.fromisoformat(as_of)
             page.clock.install(time=when if when.tzinfo else when.replace(tzinfo=ZoneInfo(timezone)))
+        if replace:
+            page.route('**/*', lambda route: self._reworded(route, replace))
         page.goto(url, wait_until='domcontentloaded', timeout=60000)
         try:
             page.wait_for_load_state('networkidle', timeout=20000)
@@ -81,6 +84,21 @@ class Session:
                            + ('.notion-app-inner *:not(code):not(pre *){font-family:Inter,"Noto Color Emoji",sans-serif!important}' if 'notion' in url.split('/')[2] else ''))
         self.height = _tall_viewport(page, width)
         page.evaluate((HERE / 'page.js').read_text())
+
+    @staticmethod
+    def _reworded(route, words):
+        """Swap words in what the site sends to this browser. Changing them on the page doesn't last: Notion puts its own text back."""
+        if route.request.resource_type not in ('document', 'xhr', 'fetch'):
+            return route.continue_()
+        try:
+            r = route.fetch()
+            text = r.text()
+        except Exception:
+            return route.continue_()
+        for a, b in words.items():
+            for f in (json.dumps, lambda x: json.dumps(x, ensure_ascii=False), lambda x: f'"{x}"'):
+                text = text.replace(f(a)[1:-1], f(b)[1:-1])
+        route.fulfill(response=r, body=text)
 
     def outline(self, suffix='', offline=False):
         data = {'title': self.page.title(), 'width': self.width, 'height': self.height, 'sections': self.page.evaluate('__vf.outline()')}
@@ -100,7 +118,7 @@ class Session:
         self.page.mouse.move(3, 3)
         self.page.wait_for_timeout(3500)
         self.height = _tall_viewport(self.page, self.width)
-        self.page.evaluate('d => { __vf.repair(); if (d.widths) __vf.widen(d.widths); if (d.replace) __vf.reword(d.replace); }', self.dress)
+        self.page.evaluate('w => { __vf.repair(); if (w) __vf.widen(w); }', self.widths)
 
     def _stage(self, what, *args):
         """Change the picture of the page (never the page itself)."""
@@ -111,9 +129,10 @@ class Session:
         return r
 
     def prepare(self, shots):
-        """Small touches before filming: wider columns, words to swap, and the "+ New" line that public pages hide."""
-        self.dress = {k: shots.get(k) for k in ('widths', 'replace')}
-        self.page.evaluate('d => { if (d.widths) __vf.widen(d.widths); if (d.replace) __vf.reword(d.replace); }', self.dress)
+        """Small touches before filming: wider columns, and the "+ New" line that public pages hide."""
+        self.widths = shots.get('widths')
+        if self.widths:
+            self.page.evaluate('w => __vf.widen(w)', self.widths)
         for sc in shots['scenes']:
             for st in sc.get('do', []):
                 if 'add' in st:
