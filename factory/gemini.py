@@ -76,21 +76,27 @@ def upload(path):
     raise GeminiError('the uploaded video could not be processed')
 
 
-PROBLEMS = ['text_too_small', 'caption_too_fast', 'caption_covers_subject', 'scene_too_slow', 'caption_does_not_match', 'typo', 'visual_glitch', 'other']
+PROBLEMS = ['text_too_small', 'caption_too_fast', 'caption_covers_subject', 'scene_too_slow', 'caption_does_not_match', 'typo', 'visual_glitch', 'sound', 'other']
 
 
-def review(video, scenes, audience):
-    """scenes: list of {scene, start, end, caption}. Returns {'score', 'summary', 'problems': [...]}"""
+HEAR = {'': '', 'effects': 'soft sound effects for clicks, typing, drags and camera moves, and no music or voice',
+        'music': 'quiet background music, and soft sound effects for clicks, typing, drags and camera moves'}
+
+
+def review(video, scenes, audience, hear=''):
+    """scenes: list of {scene, start, end, caption}. Returns {'score', 'summary', 'sound', 'problems': [...]}"""
     f = upload(video)
     try:
-        prompt = (f'You are a strict video editor. This silent screen walkthrough will be watched by: {audience or "a hiring manager"}. '
-                  'Watch all of it. Scenes, in seconds:\n' + '\n'.join(json.dumps(s, ensure_ascii=False) for s in scenes) +
+        prompt = (f'You are a strict video editor. This {"" if hear else "silent "}screen walkthrough will be watched by: {audience or "a hiring manager"}. '
+                  + (f'It has {HEAR[hear]}. Watch and listen to all of it' if hear else 'Watch all of it') + '. Scenes, in seconds:\n' + '\n'.join(json.dumps(s, ensure_ascii=False) for s in scenes) +
                   '\n\nReport only real problems a viewer would notice, with the scene number. text_too_small means the text the caption is about '
                   'cannot be read on a laptop. caption_too_fast means there is not enough time to read the caption. If it is good, return no problems. '
-                  'The dashboard is a sample, and the click is staged on purpose. Score 1-10 for how professional it looks.')
+                  'The dashboard is a sample, and the click is staged on purpose. Score 1-10 for how professional it looks.' +
+                  (' In "sound", say in one or two sentences what you really hear, whether it lines up with the picture, and whether anything is harsh, '
+                   'too loud, too quiet, cheap or distracting. Report those as problems of the kind "sound".' if hear else ''))
         out, model = _ask([{'fileData': {'fileUri': f['uri'], 'mimeType': 'video/mp4'}}, {'text': prompt}], {
             'type': 'OBJECT', 'required': ['score', 'summary', 'problems'], 'properties': {
-                'score': {'type': 'INTEGER'}, 'summary': {'type': 'STRING'},
+                'score': {'type': 'INTEGER'}, 'summary': {'type': 'STRING'}, 'sound': {'type': 'STRING'},
                 'problems': {'type': 'ARRAY', 'items': {'type': 'OBJECT', 'required': ['scene', 'kind', 'note'], 'properties': {
                     'scene': {'type': 'INTEGER'}, 'kind': {'type': 'STRING', 'enum': PROBLEMS}, 'note': {'type': 'STRING'}}}}}})
         return {**out, 'model': model}

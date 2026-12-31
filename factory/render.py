@@ -137,6 +137,7 @@ class Film:
         self.cur, self.hot = cursor_sprite()
         self.moves, self.shows, self.points, self.clicks = [], [], [], []      # camera, photos, cursor, presses
         self.marks, self.says, self.drags, self.types = [], [], [], []         # outlines, captions, dragging, typing
+        self.cheers = []                                                       # moments when something worked, for the sound
         self.scenes, self.stops = [], []                                       # for the review, and for still frames
         t = 0.0
         for i, sc in enumerate(plan['scenes']):
@@ -246,6 +247,7 @@ class Film:
         elif kind == 'tick':
             self.stops.append((i, t - .08))
             self._show(st['after'], t, .08)
+            self.cheers.append(t + .1)
             if 'removed' in st:
                 self._show(st['removed'], t + .75, .5, 'squeeze', box=st['row_box'])
                 t += 1.25
@@ -262,6 +264,7 @@ class Film:
             self._go((st['text_box']['x'] + st['text_box']['w'] + 46, st['text_box']['y'] + 34), t + .15, .8)     # out of the way of the words
             t += span + .3
             self._show(st['done'], t, .12)
+            self.cheers.append(t + .14)
             t += .55
             self.stops.append((i, t))
         elif kind == 'drag':
@@ -282,6 +285,8 @@ class Film:
                                'from': st['before'], 'round': st.get('round', 6)})
             self.stops.append((i, t + .22 + way * .55))
             self._show(st['dropped'], drop + .14, .14)
+            if st.get('changed'):
+                self.cheers.append(drop + .3)
             t = drop + 1.0
             self.stops.append((i, t - .1))
         elif kind == 'mark':
@@ -293,6 +298,18 @@ class Film:
             t += st['seconds']
         t = max(t, begin + need if need else t)
         return t + (.12 if nxt else 0)
+
+    def timeline(self):
+        """When everything happens, for the sound. It's saved with the video, so the sound can be changed later without filming again."""
+        grabs = {round(d['t0'] - .1, 3) for d in self.drags}
+        ev = [{'t': c, 'kind': 'lift' if round(c, 3) in grabs else 'click'} for c in self.clicks]
+        ev += [{'t': d['drop'], 'kind': 'drop'} for d in self.drags] + [{'t': c, 'kind': 'cheer'} for c in self.cheers]
+        ev += [{'t': c['type'], 'kind': 'typing', 'span': c['span'], 'letters': len(c['xs']), 'done': c['t1']} for c in self.types]
+        for m in self.moves[1:]:
+            (x0, y0, w0), (x1, y1, w1) = m['from'], m['view']
+            far = math.hypot(x1 - x0, y1 - y0) / max(w0, w1) + abs(math.log(w1 / w0))
+            ev.append({'t': m['t'], 'kind': 'move', 'span': m['dur'], 'size': round(min(1, far / 1.5), 3), 'side': round(max(-1, min(1, (x1 - x0) / max(w0, w1))), 3)})
+        return {'length': self.total, 'events': sorted(({k: round(v, 3) if isinstance(v, float) else v for k, v in e.items()} for e in ev), key=lambda e: e['t'])}
 
     # ---- camera ----
     @staticmethod

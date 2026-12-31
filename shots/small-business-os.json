@@ -6,6 +6,7 @@
   "timezone": "America/Los_Angeles",
   "widths": {"Date": 160, "Done": 104, "Top 3": 108, "Open": 104},
   "auto_fix": false,
+  "sound": {"music": true},
   "scenes": [
     {"caption": "A whole design studio, run from one page",
      "focus": {"top": true}},
@@ -41,8 +42,7 @@
      "focus": [{"section": "Your assistant's schedule", "heading": true}, {"tab": "Board", "in": "Your assistant's schedule"}, {"day": "2026-12-05", "in": "Your assistant's schedule"}],
      "do": [
        {"open": {"tab": "Board", "in": "Your assistant's schedule"}, "focus": [{"section": "Your assistant's schedule", "heading": true}, {"text": "Riverbend label copy sign-off", "in": "Your assistant's schedule", "item": true}, {"text": "Send the holiday hours email", "in": "Your assistant's schedule", "item": true}]},
-       {"drag": {"text": "Send the holiday hours email", "in": "Your assistant's schedule"}, "to": {"column": "In progress"}, "caption": "Drag a card to update its status"},
-       {"wait": 0.8}
+       {"drag": {"text": "Send the holiday hours email", "in": "Your assistant's schedule"}, "to": {"column": "In progress"}, "caption": "Drag a card to update its status"}
      ]}
   ]
 }

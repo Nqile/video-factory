@@ -8,6 +8,7 @@ import argparse
 import json
 import pathlib
 import re
+import subprocess
 import sys
 import time
 
@@ -15,6 +16,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import capture
 import gemini
 import render
+import sound
 
 
 def slug(s):
@@ -44,6 +46,46 @@ def fix(plan, film, problems):
     return done
 
 
+def last_take(name, out, shots):
+    """If the last take was made from this same shot list and only the sound is different, bring it back instead of filming again."""
+    ref = f'origin/video/{name}'
+    git = lambda *a: subprocess.run(['git', *a], capture_output=True)
+    if git('fetch', '-q', '--depth=1', 'origin', f'+refs/heads/video/{name}:refs/remotes/{ref}').returncode:
+        return None
+    files = git('ls-tree', '--name-only', ref).stdout.decode().split()
+    if not {'shots.json', 'timeline.json', f'{name}.mp4'} <= set(files):
+        return None
+    old = json.loads(git('show', f'{ref}:shots.json').stdout)
+    if {**old, 'sound': 0} != {**shots, 'sound': 0} or old.get('sound', True) == shots.get('sound', True):
+        return None
+    for f in files:
+        (out / f).write_bytes(git('show', f'{ref}:{f}').stdout)
+    return json.loads((out / 'timeline.json').read_text())
+
+
+def add_sound(video, line, want, say):
+    if want is False:
+        sound.remove(video)
+        return say('No sound, as the shot list asks')
+    sound.add(video, line, want)
+    say(f"Added sound: {sound.count(line)}{', and quiet music' if isinstance(want, dict) and want.get('music') else ''}")
+
+
+def watch(video, says, shots, turn, say):
+    """Have Gemini watch the video. Returns the problems it found, or None if it couldn't."""
+    want = shots.get('sound', True)
+    try:
+        r = gemini.review(video, says, shots.get('audience'), '' if want is False else 'music' if isinstance(want, dict) and want.get('music') else 'effects')
+    except gemini.GeminiError as e:
+        return say(f'Gemini review skipped: {e}')
+    say(f"Gemini ({r['model']}) scored take {turn} {r['score']}/10: {r['summary']}")
+    if r.get('sound') and want is not False:
+        say(f"  - sound: {r['sound']}")
+    for p in r['problems']:
+        say(f"  - scene {p['scene']}, {p['kind']}: {p['note']}")
+    return r['problems']
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('shots', nargs='?')
@@ -66,8 +108,17 @@ def main():
         log.append(f'{s} ({time.time() - t0:.0f}s)' if not s.startswith('  ') else s)
         print(f'[{time.time() - t0:5.0f}s] {s}', flush=True)
 
-    ok = False
+    ok, want, video = False, shots.get('sound', True), out / f"{slug(shots['name'])}.mp4"
     try:
+        line = last_take(slug(shots['name']), out, shots) if a.shots and not a.outline and not shots.get('outline_only') else None
+        if line:
+            say('Only the sound changed, so the picture is kept and nothing is filmed')
+            add_sound(video, line, want, say)
+            if not a.no_review:
+                watch(video, line.get('captions', []), shots, 1, say)
+            (out / 'shots.json').write_text(json.dumps(shots, ensure_ascii=False, indent=2))
+            ok = True
+            return say('Done')
         say(f"Opening {shots['url']}")
         s = capture.Session(shots['url'], out, shots.get('width', 1280), shots.get('as_of'), shots.get('timezone', 'Asia/Manila'), shots.get('hide', []), shots.get('dark', False))
         only = a.outline or shots.get('outline_only')
@@ -85,7 +136,6 @@ def main():
         if not shots['scenes']:
             shots['scenes'], model = gemini.write_shots(outline, out / 'page.jpg', shots.get('audience'))
             say(f'Shot list written by {model}: {len(shots["scenes"])} scenes')
-            (out / 'shots.json').write_text(json.dumps(shots, ensure_ascii=False, indent=2))
             for sc in list(shots['scenes']):      # drop anything it named that isn't on the page
                 for k in ('focus', 'highlight', 'click'):
                     if k in sc and not s.page.evaluate('t => __vf.resolve(t)', sc[k]['target'] if k == 'click' else sc[k]):
@@ -93,27 +143,20 @@ def main():
                         shots['scenes'].remove(sc) if k == 'focus' else sc.pop(k)
                         if k == 'focus':
                             break
+        (out / 'shots.json').write_text(json.dumps(shots, ensure_ascii=False, indent=2))
         plan, states = s.shoot(shots)
         s.close()
         say(f'Photographed the page ({len(states)} versions of it)')
 
-        video = out / f"{slug(shots['name'])}.mp4"
         for turn in (1, 2):
             film = render.Film(plan, states)
             film.write(video)
             say(f'Rendered take {turn}: {film.total:.1f} seconds, {video.stat().st_size / 1e6:.1f} MB')
-            if a.no_review:
-                break
-            try:
-                r = gemini.review(video, [{'scene': x['scene'], 'start': round(x['t0'], 1), 'end': round(x['t1'], 1), 'caption': x['text']}
-                                          for x in film.says], shots.get('audience'))
-            except gemini.GeminiError as e:
-                say(f'Gemini review skipped: {e}')
-                break
-            say(f"Gemini ({r['model']}) scored take {turn} {r['score']}/10: {r['summary']}")
-            for p in r['problems']:
-                say(f"  - scene {p['scene']}, {p['kind']}: {p['note']}")
-            changes = fix(plan, film, r['problems']) if turn == 1 and shots.get('auto_fix', True) else []
+            line = {**film.timeline(), 'captions': [{'scene': x['scene'], 'start': round(x['t0'], 1), 'end': round(x['t1'], 1), 'caption': x['text']} for x in film.says]}
+            (out / 'timeline.json').write_text(json.dumps(line, ensure_ascii=False, indent=1))
+            add_sound(video, line, want, say)
+            problems = None if a.no_review else watch(video, line['captions'], shots, turn, say)
+            changes = fix(plan, film, problems) if problems and turn == 1 and shots.get('auto_fix', True) else []
             if not changes:
                 break
             say('Fixing: ' + '; '.join(changes))

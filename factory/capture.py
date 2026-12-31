@@ -257,7 +257,7 @@ class Session:
                     change(lambda: page.evaluate('t => { __vf.fade(t, .35); }', t))
                     step.update(lifted=now, **aim(st, at))       # the camera can follow the item to where it's going
                     change(lambda: self._stage('moveItem', t, to['day'], st.get('changes', {})) if 'day' in to else self._stage('moveCard', t, to['column']))
-                    step['dropped'] = now
+                    step.update(dropped=now, changed=bool(st.get('changes')))
                     find(step, 'land_box', {**t, 'item': True, **({'on': to['day']} if 'day' in to else {})}, at + ' (where it lands)')
                     if 'day' not in to:
                         b = step['land_box']
