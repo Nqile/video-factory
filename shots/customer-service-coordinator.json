@@ -1,0 +1,10 @@
+{
+  "name": "customer-service-coordinator",
+  "url": "https://conscious-scapula-0c6.notion.site/4474b0c399c981a6997ceed324a35c20",
+  "audience": "an owner hiring a customer service coordinator to run visits, orders and calls",
+  "as_of": "2026-12-31T10:00",
+  "timezone": "America/New_York",
+  "outline_only": true,
+  "look_at": [{"tab": "At risk", "in": "Visits"}, {"tab": "Calendar", "in": "Visits"}, {"tab": "By vendor", "in": "Purchase orders"}],
+  "scenes": []
+}

@@ -4,6 +4,7 @@ import json
 import math
 import os
 import pathlib
+from zoneinfo import ZoneInfo
 
 import cv2
 import numpy as np
@@ -11,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).parent
 SCALE = 3          # photo pixels per page pixel, so zoomed-in text stays sharp
-MAX_HEIGHT = 9000  # page pixels
+MAX_HEIGHT = 16000 # page pixels
 HIDE = ['.notion-topbar', '.notion-floating-table-of-contents', '.notion-presence-container',
         '[id*=cookie i][class*=banner i]', '#onetrust-banner-sdk', '[aria-label*="cookie" i][role=dialog]']
 
@@ -66,7 +67,8 @@ class Session:
                                        reduced_motion='reduce')
         self.page = page = ctx.new_page()
         if as_of:
-            page.clock.install(time=dt.datetime.fromisoformat(as_of))
+            when = dt.datetime.fromisoformat(as_of)
+            page.clock.install(time=when if when.tzinfo else when.replace(tzinfo=ZoneInfo(timezone)))
         page.goto(url, wait_until='domcontentloaded', timeout=60000)
         try:
             page.wait_for_load_state('networkidle', timeout=20000)
@@ -78,13 +80,24 @@ class Session:
         self.height = _tall_viewport(page, width)
         page.evaluate((HERE / 'page.js').read_text())
 
-    def outline(self):
+    def outline(self, suffix='', offline=False):
         data = {'title': self.page.title(), 'width': self.width, 'height': self.height, 'sections': self.page.evaluate('__vf.outline()')}
-        (self.out / 'outline.json').write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        (self.out / f'outline{suffix}.json').write_text(json.dumps(data, ensure_ascii=False, indent=1))
         img = _photo(self.page, self.width, self.height)
         k = 900 / img.shape[1]
-        cv2.imwrite(str(self.out / 'page.jpg'), cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 80])
+        cv2.imwrite(str(self.out / f'page{suffix}.jpg'), cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 80])
+        if offline:   # a copy that opens without the internet, so changes to the code can be tried on it
+            cdp = self.page.context.new_cdp_session(self.page)
+            (self.out / f'page{suffix}.mhtml').write_text(cdp.send('Page.captureSnapshot', {'format': 'mhtml'})['data'])
         return data
+
+    def open_tab(self, t, where='look_at'):
+        """Press a view tab for real (public pages allow it), then wait for the new view to load."""
+        b = _find(self.page, t, where)
+        self.page.mouse.click(b['x'] + b['w'] / 2, b['y'] + b['h'] / 2)
+        self.page.wait_for_timeout(3500)
+        self.height = _tall_viewport(self.page, self.width)
+        self.page.evaluate('__vf.repair()')
 
     def shoot(self, shots):
         """Walk the scenes in order; returns the plan the renderer needs."""

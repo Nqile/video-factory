@@ -27,9 +27,9 @@
   }
   function findEl(t) {
     if (t.selector) return document.querySelector(t.selector);
-    let pool = leaves();
+    let pool = t.tab ? [...document.querySelectorAll('[role=tab]')].filter(visible) : leaves();   // a view tab, like "Calendar" or "Archive"
     if (t.in) { const s = section(t.in); if (!s) return null; pool = pool.filter(e => { const b = box(e); return b.y >= s.box.y - 2 && b.y + b.h <= s.box.y + s.box.h + 2; }); }
-    return pick(pool.sort((a, b) => a.innerText?.length - b.innerText?.length), t.text) || null;
+    return pick(pool.sort((a, b) => a.innerText?.length - b.innerText?.length), t.tab || t.text) || null;
   }
   // the table row / list item / card that holds an element
   function rowOf(e) {
@@ -73,5 +73,15 @@
     }
     return out;
   }
-  window.__vf = { resolve, tick, removeRow, outline };
+  function repair() {   // Notion's public pages try to load an emoji view icon as a picture and show a gap: put the emoji back
+    let n = 0;
+    for (const e of document.querySelectorAll('[style*="mask"]')) {
+      const m = (e.getAttribute('style').match(/mask:\s*url\((?:&quot;|["'])?([^"')&]+)/) || [])[1];
+      if (!m || !/^\p{Extended_Pictographic}/u.test(m)) continue;
+      e.style.cssText += ';mask:none;-webkit-mask:none;background:none;font-size:14px;line-height:16px;text-align:center;overflow:visible'; e.textContent = m; n++;
+    }
+    return n;
+  }
+  window.__vf = { resolve, tick, removeRow, outline, repair };
+  repair();
 })();

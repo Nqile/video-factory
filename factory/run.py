@@ -70,9 +70,15 @@ def main():
     try:
         say(f"Opening {shots['url']}")
         s = capture.Session(shots['url'], out, shots.get('width', 1280), shots.get('as_of'), shots.get('timezone', 'Asia/Manila'), shots.get('hide', []), shots.get('dark', False))
-        outline = s.outline()
+        only = a.outline or shots.get('outline_only')
+        outline = s.outline(offline=only)
         say(f"Read the page: \"{outline['title']}\", {len(outline['sections'])} sections, {s.height}px tall")
-        if a.outline or shots.get('outline_only'):
+        if only:
+            for n, t in enumerate(shots.get('look_at', []), 2):     # what's behind other view tabs
+                s.open_tab(t)
+                s.outline(f'-{n}', offline=True)
+                say(f'Looked behind {json.dumps(t, ensure_ascii=False)}')
+            s.close()
             ok = True
             return
         if not shots['scenes']:

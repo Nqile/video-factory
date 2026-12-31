@@ -1,0 +1,10 @@
+{
+  "name": "small-business-os",
+  "url": "https://conscious-scapula-0c6.notion.site/43b4b0c399c9817bbac9c20afbc523b7",
+  "audience": "a small business owner hiring an executive assistant to run their tasks, projects and calendar",
+  "as_of": "2026-12-18T15:30",
+  "timezone": "America/Los_Angeles",
+  "outline_only": true,
+  "look_at": [{"tab": "Board", "in": "Your assistant's schedule"}, {"tab": "Archive", "in": "Weekly reviews"}],
+  "scenes": []
+}
