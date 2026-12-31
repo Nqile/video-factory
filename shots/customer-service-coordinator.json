@@ -5,7 +5,10 @@
   "as_of": "2026-12-31T10:00",
   "timezone": "America/New_York",
   "widths": {"Date": 160, "Done": 104, "Open": 104},
-  "replace": {"Customer Service Coordinator/Administrator OS for InsideOut (Sample)": "Customer Service Coordinator OS (Sample)", "A sample operating system made for InsideOut": "A sample operating system"},
+  "replace": {
+    "Customer Service Coordinator/Administrator OS for InsideOut (Sample)": "Customer Service Coordinator OS (Sample)",
+    "A sample operating system made for InsideOut": "A sample operating system"
+  },
   "auto_fix": false,
   "scenes": [
     {"caption": "Customer service for two areas, on one page",
