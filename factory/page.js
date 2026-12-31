@@ -86,6 +86,7 @@
     if (t.row) e = rowOf(e);
     if (t.checkbox) { const r = rowOf(e); e = r.querySelector('input[type=checkbox],[role=checkbox]') || e;
       let b = box(e); while (b.w < 8 && e.parentElement) { e = e.parentElement; b = box(e); } }
+    if (t.words) { const r = document.createRange(); r.selectNodeContents(e); return box(r); }   // just the words, when their line is much wider
     return box(e);
   }
 

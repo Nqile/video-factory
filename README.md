@@ -28,7 +28,13 @@ A made-up equipment installer serving two areas. It follows one late delivery fr
 
 A research report on sending $500 to the Philippines with three services, using prices from December 30, 2026. [Download the 32-second video](https://github.com/Nqile/video-factory/raw/main/docs/remittance-app-comparison.mp4) or [open the report](https://conscious-scapula-0c6.notion.site/4464b0c399c98198b0c3ff0ce40a7fbc).
 
-The typing and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The last two were filmed from saved copies of their pages.
+### Founder Command Center
+
+![The evening report asks about the packaging, a decision comes with a recommendation, then the task is ticked off and leaves the list](docs/founder-command-center.gif)
+
+A made-up e-commerce founder's week on one page: calls in both time zones, late suppliers being chased, and decisions that only need a yes or no. [Download the 45-second video](https://github.com/Nqile/video-factory/raw/main/docs/founder-command-center.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43a4b0c399c98174a346ce5c730911e1).
+
+The typing, ticking and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The last three were filmed from saved copies of their pages.
 
 ## Why I made it
 
@@ -117,6 +123,7 @@ It's saved on a branch called `video/<name>`, with still frames (`stills.jpg`) a
 | Some text | `{"text": "words", "in": "Heading"}` |
 | The whole row or card it's in | add `"row": true` or `"item": true` |
 | One column of its row | add `"column": "Date"` |
+| Only its words, when the line is much wider | add `"words": true` |
 | A view tab | `{"tab": "Board", "in": "Heading"}` |
 | A day on a calendar | `{"day": "2026-12-23", "in": "Heading"}` |
 | Anything else | `{"selector": "css"}` |

@@ -4,7 +4,44 @@
   "audience": "a busy founder hiring an executive assistant",
   "as_of": "2026-12-28T15:30",
   "timezone": "America/Los_Angeles",
-  "outline_only": true,
-  "look_at": [{"selector": ".notion-sub_sub_header-block [aria-expanded=false]"}],
-  "scenes": []
+  "widths": {"Date": 160, "Done": 104, "Top 3": 108, "Owner": 100, "Founder's time": 178, "Next chase": 160, "Times chased": 166, "Times pushed": 166, "My recommendation": 660},
+  "auto_fix": false,
+  "scenes": [
+    {"caption": "A founder's whole week, on one page",
+     "focus": {"top": true}},
+    {"caption": "Calls, deadlines and appointments together",
+     "focus": [{"section": "Calendar", "heading": true}, {"day": "2026-12-27", "in": "Calendar"}, {"day": "2027-01-02", "in": "Calendar"}]},
+    {"caption": "It asks a founder for two minutes a day",
+     "focus": {"section": "How to use this"},
+     "do": [
+       {"open": {"selector": ".notion-sub_sub_header-block [aria-expanded=false]"},
+        "focus": [{"text": "For you: two minutes a day", "in": "How to use this"}, {"text": "Everything else, including chasing people", "in": "How to use this"}]},
+       {"mark": {"text": "Everything else, including chasing people", "in": "How to use this", "words": true}, "caption": "Everything else is your assistant's job"}
+     ]},
+    {"caption": "Every call shows both time zones",
+     "focus": [{"section": "Tomorrow", "heading": true}, {"text": "Daily 15-minute call", "in": "Tomorrow", "column": "Assistant's time"}, {"text": "Update the wholesale price list", "in": "Tomorrow"}],
+     "highlight": [{"text": "Daily 15-minute call", "in": "Tomorrow", "column": "Founder's time"}, {"text": "Daily 15-minute call", "in": "Tomorrow", "column": "Assistant's time"}]},
+    {"caption": "Someone's late? It's already being chased",
+     "focus": [{"section": "Waiting on others", "heading": true}, {"text": "Chase the accountant", "in": "Waiting on others", "column": "Times chased"}, {"text": "China visa application", "in": "Waiting on others"}],
+     "highlight": [{"text": "Chase the accountant", "in": "Waiting on others", "column": "Waiting on"}, {"text": "Chase the accountant", "in": "Waiting on others", "column": "Times chased"}]},
+    {"caption": "Pushed three times? It comes up on the call",
+     "focus": [{"section": "Slipping", "heading": true}, {"text": "Update the wholesale price list", "in": "Slipping", "column": "Overdue"}, {"text": "Reply to 6 wholesale inquiries", "in": "Slipping"}],
+     "highlight": [{"text": "Update the wholesale price list", "in": "Slipping", "column": "Task"}, {"text": "Update the wholesale price list", "in": "Slipping", "column": "Times pushed"}]},
+    {"focus": [{"section": "Ideas & inbox", "heading": true}, {"text": "Find a backup supplier for zippers", "in": "Ideas & inbox", "column": "Owner"}, {"new_line": true, "in": "Ideas & inbox"}],
+     "do": [
+       {"add": "Idea: sample kits for wholesale buyers", "in": "Ideas & inbox", "caption": "New idea? Type it in, no date needed"}
+     ]},
+    {"caption": "Each night, a short list of what needs you",
+     "focus": [{"section": "End-of-day reports", "heading": true}, {"text": "Mon Dec 28", "in": "End-of-day reports", "column": "Done today"}, {"text": "Wed Dec 23", "in": "End-of-day reports"}],
+     "highlight": {"text": "Packaging proof: yes or no", "in": "End-of-day reports"}},
+    {"caption": "Sea or air freight? You just say yes or no",
+     "focus": [{"section": "Decisions for today's call", "heading": true}, {"text": "Decide air vs sea freight", "in": "Decisions for today's call", "column": "My recommendation"}, {"text": "Answer the lawyer's 3 questions", "in": "Decisions for today's call"}],
+     "highlight": {"text": "Decide air vs sea freight", "in": "Decisions for today's call", "column": "My recommendation"}},
+    {"caption": "Approved the packaging? Tick it off",
+     "focus": [{"section": "Today's top 3", "heading": true}, {"text": "Approve the final packaging proof", "in": "Today's top 3", "column": "Area"}, {"text": "Record a 2-minute product video", "in": "Today's top 3"}],
+     "do": [
+       {"tick": {"text": "Approve the final packaging proof", "in": "Today's top 3"}, "then": "remove"},
+       {"wait": 0.6}
+     ]}
+  ]
 }
