@@ -154,10 +154,10 @@ def music(length, rng):
         t = clock(bar + 1.6)
         shape = np.minimum(1, t / .9) * np.minimum(1, (t[-1] - t) / 1.5)
         for j, note in enumerate(chord):
-            for ear, off in ((0, .9985), (1, 1.0015)):      # each ear is a hair out of tune with the other, which sounds wide and warm
-                f = hz(note) * off
-                voice = sum(np.sin(2 * np.pi * f * k * t + j + ear * k) / k ** 2.1 for k in (1, 2, 3, 4))
-                put(pad[:, ear:ear + 1], voice * shape, i * bar, .5 if j else .8)
+            tone = lambda f, turn: sum(np.sin(2 * np.pi * f * k * t + j + turn * k) / k ** 2.1 for k in (1, 2, 3, 4))
+            both = tone(hz(note), 0)
+            for ear, off in ((0, .9985), (1, 1.0015)):      # each ear also gets a quieter copy, a hair out of tune, which sounds wide and warm
+                put(pad[:, ear:ear + 1], (.75 * both + .3 * tone(hz(note) * off, ear)) * shape, i * bar, .5 if j else .8)
         for beat, j in ((0, 2), (1.5, 4), (2.5, 3)) if i < bars - 1 else ((0, 2),):
             t, f = clock(1.6), hz(chord[j] + 12)
             pluck = np.sin(2 * np.pi * f * t + .9 * np.exp(-t * 9) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 3.6)

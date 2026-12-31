@@ -9,6 +9,8 @@ The person gives a public link and who will watch. Write one shot list, push it,
 
 Notes
 - `git ls-remote origin refs/heads/video/<name>` changes when a take is ready. `gh api repos/Nqile/video-factory/actions/runs` shows progress; if it's blocked, the Actions page on github.com does too.
+- Sound effects are on by default. `"sound": {"music": true}` adds music, `false` turns sound off. If `sound` is the only change in a shot list, the picture is kept and the page isn't visited, so this is safe to do any time. Claude can't hear: read Gemini's "sound" line in `report.md`, and ask the person to listen.
+- Don't swap in AI sound or voice models without checking the license. AudioCraft's models are non-commercial, Fish Speech has a revenue cap, and Chatterbox is no longer maintained (checked Dec 31, 2026).
 - Pages with dates go stale: set `as_of` to film the page as of that day.
 - `open` really presses tabs and toggles. Ticking, adding and dragging are staged on a picture and never touch the real tool. Say so if asked.
 - Staged steps must be true. Before writing `fills` or `changes`, check the view's filter (a new row takes its date from it) and any formula the new date would change.

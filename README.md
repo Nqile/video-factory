@@ -1,6 +1,6 @@
 # Video Factory
 
-Turns a link to a web page into a short, captioned walkthrough video: smooth zooms, a moving cursor and captions. It can also open tabs, type in a new task and drag things around. It runs on GitHub's servers, so there's nothing to install.
+Turns a link to a web page into a short, captioned walkthrough video: smooth zooms, a moving cursor and captions. It can also open tabs, type in a new task and drag things around, with soft sounds to match. It runs on GitHub's servers, so there's nothing to install.
 
 ![A 27-second walkthrough of a sample planning dashboard, made by this project](docs/walkthrough.gif)
 
@@ -8,7 +8,7 @@ The first video, a walkthrough of a [sample dashboard](https://conscious-scapula
 
 ## More videos
 
-These are short clips. Each link has the whole video.
+These are short clips without sound. Each link has the whole video, with sound.
 
 ### Small Business OS
 
@@ -52,14 +52,16 @@ I don't claim to have written the code. This project shows how I use AI to build
 flowchart TD
   A[Link or shot list] --> B[Capture the page]
   B --> C[Render the video]
-  C --> D[Gemini reviews it]
+  C --> S[Add sound]
+  S --> D[Gemini reviews it]
   D -->|simple problem| C
   D -->|done| E[MP4 and report]
 ```
 
 1. **Capture** (`factory/capture.py`) opens the page, reads its headings and text, acts out each step, and photographs it.
 2. **Render** (`factory/render.py`) moves a camera over the photos and draws the cursor, captions, typing and dragging.
-3. **Review** (`factory/gemini.py`) has Gemini watch the video. Simple problems, like small text or a caption that's too fast, are fixed and the video is rendered once more.
+3. **Sound** (`factory/sound.py`) adds a soft click, key press, drag or whoosh at the moment each thing happens.
+4. **Review** (`factory/gemini.py`) has Gemini watch and listen to the video. Simple problems, like small text or a caption that's too fast, are fixed and the video is rendered once more.
 
 The steps are always the same, so this is an automated workflow with AI steps, not an AI agent.
 
@@ -151,6 +153,9 @@ Adding, dragging and view tabs were built for Notion pages. Everything else shou
 | `widths` | Makes columns wider in the video, so words aren't cut off: `{"Date": 160}` |
 | `replace` | Swaps words in the video, like a company's name: `{"Acme": "Sample"}` |
 | `auto_fix` | `false` keeps your timing and zoom, whatever Gemini says |
+| `sound` | Effects are on by default. `{"music": true}` adds quiet music, and `false` makes the video silent |
+
+To make the music or effects quieter or louder, use numbers: `{"music": 0.5, "effects": 1.5}`. If `sound` is the only thing you change, the finished picture is kept and only the sound is made again.
 
 **For each scene:** `seconds`, `zoom`, `highlight`, `cursor`, `pan_to`, and `caption_at: "top"`.
 
@@ -163,22 +168,25 @@ Five to seven scenes with captions under 48 characters works well. A tool with t
 - **Don't film private information.** The page's text or image and the finished video are sent to Gemini, and videos are saved in the repository.
 - **Only `open` presses anything for real.** Use it for tabs and toggles, which just change the view.
 - **Ticking, adding and dragging are staged.** They happen on a picture of the page and never change the real tool. That means a video can show anything, so only act out what the tool really does.
+- **Every sound is made in code,** from sine waves and noise. There are no sound files or AI models, so there's nothing to license.
 - **Gemini's score is only a guide.** It gave the first video 9/10, but a person should still watch every video before sending it.
 - **Nothing updates by itself.** The Python packages and the checkout action are pinned to exact versions.
 
 ## Not built yet
 
 - Joining a walkthrough to a recorded intro
-- Sound
+- A voice-over
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
 | `.github/workflows/make-video.yml` | The automation that runs everything |
-| `factory/` | The code for capturing, rendering and reviewing |
+| `factory/` | The code for capturing, rendering, sound and reviewing |
 | `shots/` | Shot lists, one per video |
 | `docs/` | The sample videos for this page |
 | `CLAUDE.md` | Instructions for Claude |
 
 Caption font: Inter (SIL Open Font License).
+
+Making the sounds in code was inspired by [product-demo-video](https://github.com/amrtawfik160/product-demo-video), and the loudness limits by [ai-motion-studio](https://github.com/gmidave/ai-motion-studio).

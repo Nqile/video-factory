@@ -7,6 +7,7 @@ import urllib.error
 import urllib.request
 
 API = 'https://generativelanguage.googleapis.com'
+PATIENCE = 300     # seconds to wait for an answer before going on without it
 MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']   # tried in order
 
 
@@ -21,7 +22,7 @@ def _call(url, body=None, headers=None, raw=False):
     data = body if isinstance(body, bytes) else json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, headers={'x-goog-api-key': key, 'Content-Type': 'application/json', **(headers or {})})
     try:
-        with urllib.request.urlopen(req, timeout=240) as r:
+        with urllib.request.urlopen(req, timeout=110) as r:
             return r if raw else json.loads(r.read() or b'{}')
     except urllib.error.HTTPError as e:
         try:
@@ -36,9 +37,11 @@ def _call(url, body=None, headers=None, raw=False):
 
 
 def _ask(parts, schema):
-    last = None
+    last, start = None, time.time()
     for model in MODELS:
         for attempt in range(3):
+            if time.time() - start > PATIENCE - 110:
+                raise last or GeminiError('no answer in time')
             try:
                 r = _call(f'{API}/v1beta/models/{model}:generateContent', {
                     'contents': [{'role': 'user', 'parts': parts}],
