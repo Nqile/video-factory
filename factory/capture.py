@@ -4,6 +4,7 @@ import json
 import math
 import os
 import pathlib
+import re
 from zoneinfo import ZoneInfo
 
 import cv2
@@ -96,6 +97,9 @@ class Session:
         except Exception:
             return route.continue_()
         for a, b in words.items():
+            if a[0] == a[-1] == '/':          # a pattern, like /for \\w+ \\(Sample\\)/
+                text = re.sub(a[1:-1], b, text)
+                continue
             for f in (json.dumps, lambda x: json.dumps(x, ensure_ascii=False), lambda x: f'"{x}"'):
                 text = text.replace(f(a)[1:-1], f(b)[1:-1])
         route.fulfill(response=r, body=text)

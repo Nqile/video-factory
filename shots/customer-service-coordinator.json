@@ -6,8 +6,8 @@
   "timezone": "America/New_York",
   "widths": {"Date": 160, "Done": 104, "Open": 104},
   "replace": {
-    "Customer Service Coordinator/Administrator OS for InsideOut (Sample)": "Customer Service Coordinator OS (Sample)",
-    "A sample operating system made for InsideOut": "A sample operating system"
+    "/Coordinator.Administrator OS for \\w+ \\(Sample\\)/": "Coordinator OS (Sample)",
+    "/A sample operating system made for \\w+/": "A sample operating system"
   },
   "auto_fix": false,
   "scenes": [
