@@ -36,9 +36,9 @@ A made-up e-commerce founder's week on one page: calls in both time zones, late 
 
 ### Life Dashboard Template
 
-[![A project shows its progress, important dates count down, then a new idea is typed into the inbox](docs/life-dashboard-template.gif)](https://github.com/Nqile/video-factory/raw/main/docs/life-dashboard-template.mp4)
+[![A project shows its progress, important dates count down, then a new idea is typed into the inbox](docs/life-dashboard-template.gif)](https://youtu.be/uwRO5T1E_Gg)
 
-A planning page for people who are new to Notion, with a setup guide and made-up examples. [Download the 30-second video](https://github.com/Nqile/video-factory/raw/main/docs/life-dashboard-template.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/4484b0c399c98109aaa7ccae9af1274d).
+A planning page for people who are new to Notion, with a setup guide and made-up examples. [Watch the 30-second video on YouTube](https://youtu.be/uwRO5T1E_Gg), [download it](https://github.com/Nqile/video-factory/raw/main/docs/life-dashboard-template.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/4484b0c399c98109aaa7ccae9af1274d).
 
 The typing, ticking and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The customer service, remittance and founder videos were filmed from saved copies of their pages.
 
