@@ -34,7 +34,13 @@ A research report on sending $500 to the Philippines with three services, using 
 
 A made-up e-commerce founder's week on one page: calls in both time zones, late suppliers being chased, and decisions that only need a yes or no. [Watch the 45-second video on YouTube](https://youtu.be/b0jSg6ThXxw), [download it](https://github.com/Nqile/video-factory/raw/main/docs/founder-command-center.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/43a4b0c399c98174a346ce5c730911e1).
 
-The typing, ticking and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The last three were filmed from saved copies of their pages.
+### Life Dashboard Template
+
+[![A project shows its progress, important dates count down, then a new idea is typed into the inbox](docs/life-dashboard-template.gif)](https://github.com/Nqile/video-factory/raw/main/docs/life-dashboard-template.mp4)
+
+A planning page for people who are new to Notion, with a setup guide and made-up examples. [Download the 30-second video](https://github.com/Nqile/video-factory/raw/main/docs/life-dashboard-template.mp4) or [open the page](https://conscious-scapula-0c6.notion.site/4484b0c399c98109aaa7ccae9af1274d).
+
+The typing, ticking and dragging in these videos are acted out on a picture of the page ([more on that](#good-to-know)). The customer service, remittance and founder videos were filmed from saved copies of their pages.
 
 ## Why I made it
 
