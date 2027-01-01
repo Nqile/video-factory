@@ -1,0 +1,400 @@
+{
+ "title": "Life Dashboard (Template)",
+ "width": 1280,
+ "height": 5317,
+ "sections": [
+  {
+   "heading": "Life Dashboard (Template)",
+   "level": 1,
+   "box": [
+    96,
+    186,
+    1184,
+    3565
+   ],
+   "tabs": [
+    "☀️ Today",
+    "🌅 Tomorrow",
+    "🔁 This week",
+    "📈 Active projects",
+    "📅 Calendar",
+    "🎂 Coming up",
+    "📥 Inbox"
+   ],
+   "text": [
+    "Your day, your projects and your someday ideas in one place. You can fill it in by hand, o",
+    "Your day, your projects and your someday ideas in one place.",
+    "Start here (about 10 minutes)",
+    "Something looks wrong?",
+    "On your phone? Tap here",
+    "Phone view",
+    "Today",
+    "Everything due today, plus anything overdue. Tasks stay here until you finish, move or dro",
+    "☀️",
+    "Task",
+    "Status",
+    "Priority",
+    "Effort",
+    "Area",
+    "Due",
+    "Overdue",
+    "Example: Pay the electricity bill",
+    "To do",
+    "High",
+    "15 min",
+    "Money",
+    "January 1, 2027",
+    "Example: Message everyone to agree on a date",
+    "Doing",
+    "Medium",
+    "30 min",
+    "Family",
+    "Tomorrow",
+    "What's coming next, so the day doesn't surprise you.",
+    "🌅",
+    "Example: Book a dentist appointment",
+    "Health",
+    "Routines",
+    "Small daily habits. Tick the days you did them, then clear the boxes when a new week start",
+    "🔁",
+    "This week",
+    "Routine",
+    "When",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+   ]
+  },
+  {
+   "heading": "Start here (about 10 minutes)",
+   "level": 3,
+   "box": [
+    128,
+    382,
+    1050,
+    35
+   ],
+   "text": []
+  },
+  {
+   "heading": "Something looks wrong?",
+   "level": 3,
+   "box": [
+    128,
+    449,
+    1050,
+    35
+   ],
+   "text": []
+  },
+  {
+   "heading": "On your phone? Tap here",
+   "level": 3,
+   "box": [
+    118,
+    517,
+    1039,
+    72
+   ],
+   "text": [
+    "Phone view"
+   ]
+  },
+  {
+   "heading": "Today",
+   "level": 3,
+   "box": [
+    102,
+    659,
+    1110,
+    222
+   ],
+   "text": [
+    "Everything due today, plus anything overdue. Tasks stay here until you finish, move or dro",
+    "☀️",
+    "Task",
+    "Status",
+    "Priority",
+    "Effort",
+    "Area",
+    "Due",
+    "Overdue",
+    "Example: Pay the electricity bill",
+    "To do",
+    "High",
+    "15 min",
+    "Money",
+    "January 1, 2027",
+    "Example: Message everyone to agree on a date",
+    "Doing",
+    "Medium",
+    "30 min",
+    "Family"
+   ]
+  },
+  {
+   "heading": "Tomorrow",
+   "level": 3,
+   "box": [
+    102,
+    928,
+    1076,
+    185
+   ],
+   "text": [
+    "What's coming next, so the day doesn't surprise you.",
+    "🌅",
+    "Task",
+    "Status",
+    "Priority",
+    "Effort",
+    "Area",
+    "Example: Book a dentist appointment",
+    "To do",
+    "Medium",
+    "15 min",
+    "Health"
+   ]
+  },
+  {
+   "heading": "Routines",
+   "level": 3,
+   "box": [
+    102,
+    1160,
+    1076,
+    258
+   ],
+   "text": [
+    "Small daily habits. Tick the days you did them, then clear the boxes when a new week start",
+    "🔁",
+    "This week",
+    "Routine",
+    "When",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun",
+    "Example: Tidy up before bed",
+    "Evening",
+    "0 of 7 days",
+    "Example: Walk or stretch for 10 minutes",
+    "Any time",
+    "1 of 7 days",
+    "Example: Drink water",
+    "Morning",
+    "2 of 7 days"
+   ]
+  },
+  {
+   "heading": "Projects",
+   "level": 3,
+   "box": [
+    102,
+    1466,
+    1076,
+    185
+   ],
+   "text": [
+    "Bigger things made of several tasks. Progress goes up by itself as you finish the linked t",
+    "📈",
+    "Active projects",
+    "Project",
+    "Priority",
+    "Goal",
+    "Progress",
+    "Tasks done",
+    "Example: Plan a family get-together",
+    "High",
+    "Everyone fed, seated and home by 9 PM",
+    "███░░░░░░░ 33%",
+    "███",
+    "░░░░░░░",
+    "1 of 3"
+   ]
+  },
+  {
+   "heading": "Calendar",
+   "level": 3,
+   "box": [
+    102,
+    1698,
+    1076,
+    864
+   ],
+   "text": [
+    "Your due dates by month. Daily and weekday repeats are left out so it stays readable.",
+    "📅",
+    "January 2027",
+    "Today",
+    "Sun",
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "1",
+    "2",
+    "Example: Choose the venue",
+    "Done",
+    "Example: Pay the electricity bill",
+    "To do",
+    "Example: Message everyone to agree on a date",
+    "Doing",
+    "Example: Book a dentist appointment",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "Example: Write the shopping list",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "heading": "Important dates",
+   "level": 3,
+   "box": [
+    102,
+    2685,
+    1178,
+    296
+   ],
+   "text": [
+    "Birthdays, bills, renewals and IDs that expire. Yearly and monthly ones count down to the ",
+    "🎂",
+    "Coming up",
+    "What",
+    "Type",
+    "How often",
+    "Date",
+    "Notes",
+    "Example: Internet bill",
+    "In 9 days",
+    "Bill",
+    "Monthly",
+    "December 10, 2026",
+    "Example: A friend's birthday",
+    "In 19 days",
+    "Birthday",
+    "Yearly",
+    "January 20, 2000",
+    "Any year works. Only the day and month matter.",
+    "Example: ID expires",
+    "In 73 days",
+    "ID or document",
+    "One time",
+    "March 15, 2027",
+    "Write down the expiry date only, never the ID number.",
+    "Example: Car registration",
+    "In 226 days",
+    "Renewal",
+    "August 15, 2026"
+   ]
+  },
+  {
+   "heading": "Inbox",
+   "level": 3,
+   "box": [
+    102,
+    3028,
+    1126,
+    185
+   ],
+   "text": [
+    "Ideas and tasks with no date yet. Drop anything here and sort it out later.",
+    "📥",
+    "Task",
+    "Priority",
+    "Area",
+    "Effort",
+    "Notes",
+    "Example: Learn to bake bread",
+    "Low",
+    "Personal",
+    "Ideas with no date wait in the Inbox until you're ready for them."
+   ]
+  },
+  {
+   "heading": "Using this with Claude",
+   "level": 3,
+   "box": [
+    102,
+    3273,
+    1076,
+    228
+   ],
+   "text": [
+    "Start a chat with \"Check my Life Dashboard\", then talk normally.",
+    "Things you can say",
+    "Rules Claude follows",
+    "Optional: Journal and Reviews"
+   ]
+  },
+  {
+   "heading": "Things you can say",
+   "level": 4,
+   "box": [
+    128,
+    3376,
+    1050,
+    30
+   ],
+   "text": []
+  },
+  {
+   "heading": "Rules Claude follows",
+   "level": 4,
+   "box": [
+    106,
+    3434,
+    1072,
+    67
+   ],
+   "text": [
+    "Optional: Journal and Reviews"
+   ]
+  },
+  {
+   "heading": "Where everything is stored",
+   "level": 3,
+   "box": [
+    102,
+    3549,
+    1076,
+    202
+   ],
+   "text": [
+    "The sections above show parts of these four tables. Please don't delete them. Finished tas",
+    "Tasks",
+    "Projects",
+    "Routines",
+    "Important dates"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "length": 30.1,
+ "events": [
+  {
+   "t": 2.833,
+   "kind": "move",
+   "span": 0.88,
+   "size": 0.76,
+   "side": -0.256
+  },
+  {
+   "t": 4.743,
+   "kind": "click"
+  },
+  {
+   "t": 5.043,
+   "kind": "move",
+   "span": 0.88,
+   "size": 0.663,
+   "side": 0.272
+  },
+  {
+   "t": 10.4,
+   "kind": "move",
+   "span": 0.902,
+   "size": 0.525,
+   "side": 0.048
+  },
+  {
+   "t": 14.133,
+   "kind": "move",
+   "span": 0.88,
+   "size": 0.32,
+   "side": -0.113
+  },
+  {
+   "t": 17.633,
+   "kind": "move",
+   "span": 0.926,
+   "size": 0.689,
+   "side": 0.099
+  },
+  {
+   "t": 21.267,
+   "kind": "move",
+   "span": 0.965,
+   "size": 0.905,
+   "side": -0.143
+  },
+  {
+   "t": 25.367,
+   "kind": "move",
+   "span": 0.88,
+   "size": 0.379,
+   "side": -0.09
+  },
+  {
+   "t": 27.377,
+   "kind": "click"
+  },
+  {
+   "t": 27.927,
+   "kind": "typing",
+   "span": 0.986,
+   "letters": 17,
+   "done": 29.213
+  },
+  {
+   "t": 29.353,
+   "kind": "cheer"
+  }
+ ],
+ "captions": [
+  {
+   "scene": 1,
+   "start": 0.2,
+   "end": 2.8,
+   "caption": "A life dashboard for Notion beginners"
+  },
+  {
+   "scene": 2,
+   "start": 3.3,
+   "end": 6.8,
+   "caption": "New here? Open the setup guide"
+  },
+  {
+   "scene": 2,
+   "start": 6.8,
+   "end": 10.4,
+   "caption": "Paste one message, and Claude helps set it up"
+  },
+  {
+   "scene": 3,
+   "start": 10.8,
+   "end": 14.1,
+   "caption": "On a phone? There's a shorter version"
+  },
+  {
+   "scene": 4,
+   "start": 14.6,
+   "end": 17.6,
+   "caption": "Today shows only what needs doing"
+  },
+  {
+   "scene": 5,
+   "start": 18.1,
+   "end": 21.3,
+   "caption": "Progress fills in as tasks get done"
+  },
+  {
+   "scene": 6,
+   "start": 21.7,
+   "end": 25.4,
+   "caption": "Birthdays and bills count down on their own"
+  },
+  {
+   "scene": 7,
+   "start": 26.4,
+   "end": 30.1,
+   "caption": "Got an idea? Save it now, sort it later"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+  "name": "life-dashboard-template",
+  "url": "https://conscious-scapula-0c6.notion.site/4484b0c399c98109aaa7ccae9af1274d",
+  "audience": "friends, family and employers who are new to Notion",
+  "as_of": "2027-01-01T09:00",
+  "widths": {
+    "Due": 150,
+    "Date": 160,
+    "Coming up": 140,
+    "Tasks done": 120
+  },
+  "scenes": [
+    {
+      "caption": "A life dashboard for Notion beginners",
+      "focus": {
+        "top": true
+      }
+    },
+    {
+      "caption": "New here? Open the setup guide",
+      "focus": {
+        "section": "Start here",
+        "heading": true
+      },
+      "do": [
+        {
+          "open": {
+            "selector": ".notion-sub_header-block [aria-expanded=false]"
+          },
+          "focus": [
+            {
+              "section": "Start here",
+              "heading": true
+            },
+            {
+              "text": "Try it out.",
+              "in": "Start here"
+            }
+          ]
+        },
+        {
+          "mark": {
+            "text": "Start a new chat with Claude",
+            "in": "Start here",
+            "words": true
+          },
+          "caption": "Paste one message, and Claude helps set it up"
+        }
+      ]
+    },
+    {
+      "caption": "On a phone? There's a shorter version",
+      "focus": {
+        "section": "On your phone? Tap here"
+      },
+      "highlight": {
+        "text": "Phone view",
+        "in": "On your phone? Tap here",
+        "words": true
+      }
+    },
+    {
+      "caption": "Today shows only what needs doing",
+      "focus": [
+        {
+          "section": "Today",
+          "heading": true
+        },
+        {
+          "text": "Example: Pay the electricity bill",
+          "in": "Today",
+          "column": "Area"
+        },
+        {
+          "text": "Example: Message everyone to agree on a date",
+          "in": "Today"
+        }
+      ],
+      "highlight": {
+        "text": "Example: Pay the electricity bill",
+        "in": "Today",
+        "row": true
+      }
+    },
+    {
+      "caption": "Progress fills in as tasks get done",
+      "focus": [
+        {
+          "section": "Projects",
+          "heading": true
+        },
+        {
+          "text": "Example: Plan a family get-together",
+          "in": "Projects",
+          "column": "Tasks done"
+        }
+      ],
+      "highlight": {
+        "text": "Example: Plan a family get-together",
+        "in": "Projects",
+        "column": "Progress"
+      }
+    },
+    {
+      "caption": "Birthdays and bills count down on their own",
+      "focus": [
+        {
+          "section": "Important dates",
+          "heading": true
+        },
+        {
+          "text": "Example: Internet bill",
+          "in": "Important dates",
+          "column": "How often"
+        },
+        {
+          "text": "Example: Car registration",
+          "in": "Important dates"
+        }
+      ],
+      "highlight": [
+        {
+          "text": "Example: Internet bill",
+          "in": "Important dates",
+          "column": "Coming up"
+        },
+        {
+          "text": "Example: Car registration",
+          "in": "Important dates",
+          "column": "Coming up"
+        }
+      ]
+    },
+    {
+      "focus": [
+        {
+          "section": "Inbox",
+          "heading": true
+        },
+        {
+          "text": "Example: Learn to bake bread",
+          "in": "Inbox",
+          "column": "Area"
+        },
+        {
+          "new_line": true,
+          "in": "Inbox"
+        }
+      ],
+      "do": [
+        {
+          "add": "Plan a beach trip",
+          "in": "Inbox",
+          "caption": "Got an idea? Save it now, sort it later"
+        }
+      ]
+    }
+  ]
+}
